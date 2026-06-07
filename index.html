@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>学习风格测评中心</title>
+  <style>
+    :root{
+      --bg1:#0f172a;
+      --bg2:#1e3a8a;
+      --card:#ffffff;
+      --text:#102033;
+      --muted:#607089;
+      --line:#e6edf7;
+      --blue:#2563eb;
+      --cyan:#0891b2;
+      --green:#16a34a;
+      --orange:#ea580c;
+      --purple:#7c3aed;
+      --shadow:0 24px 70px rgba(15,23,42,.18);
+      --radius:24px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",Arial,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(59,130,246,.32), transparent 32%),
+        radial-gradient(circle at 88% 12%, rgba(14,165,233,.28), transparent 28%),
+        linear-gradient(135deg,var(--bg1),var(--bg2));
+      min-height:100vh;
+    }
+    a{color:inherit;text-decoration:none}
+    .page{max-width:1180px;margin:0 auto;padding:36px 20px 54px}
+    .hero{
+      color:#fff;
+      padding:42px 0 34px;
+      display:grid;
+      grid-template-columns:1.3fr .7fr;
+      gap:28px;
+      align-items:end;
+    }
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 12px;
+      border:1px solid rgba(255,255,255,.26);
+      border-radius:999px;
+      background:rgba(255,255,255,.10);
+      backdrop-filter:blur(12px);
+      font-size:14px;
+      color:#dbeafe;
+    }
+    .hero h1{font-size:44px;line-height:1.12;margin:20px 0 14px;letter-spacing:-.5px}
+    .hero p{font-size:17px;line-height:1.8;color:#dbeafe;margin:0;max-width:760px}
+    .hero-panel{
+      background:rgba(255,255,255,.12);
+      border:1px solid rgba(255,255,255,.24);
+      border-radius:var(--radius);
+      padding:22px;
+      backdrop-filter:blur(16px);
+      box-shadow:0 20px 50px rgba(0,0,0,.18);
+    }
+    .hero-panel strong{display:block;font-size:18px;margin-bottom:8px}
+    .hero-panel span{display:block;color:#dbeafe;line-height:1.7;font-size:14px}
+    .notice{
+      background:#fff;
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:22px 24px;
+      display:grid;
+      grid-template-columns:36px 1fr;
+      gap:14px;
+      margin-bottom:22px;
+      border:1px solid rgba(255,255,255,.6);
+    }
+    .notice-icon{
+      width:36px;height:36px;border-radius:12px;
+      display:grid;place-items:center;
+      background:#eff6ff;color:var(--blue);font-weight:800;
+    }
+    .notice h2{font-size:18px;margin:0 0 6px}
+    .notice p{margin:0;color:var(--muted);line-height:1.75;font-size:14px}
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:18px;
+      margin:22px 0;
+    }
+    .test-card{
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:24px;
+      border:1px solid rgba(255,255,255,.75);
+      min-height:390px;
+      display:flex;
+      flex-direction:column;
+      position:relative;
+      overflow:hidden;
+      transition:transform .18s ease, box-shadow .18s ease;
+    }
+    .test-card:hover{transform:translateY(-5px);box-shadow:0 34px 90px rgba(15,23,42,.25)}
+    .test-card:before{
+      content:"";
+      position:absolute;
+      inset:0 0 auto 0;
+      height:6px;
+      background:var(--accent);
+    }
+    .badge{
+      width:52px;height:52px;border-radius:18px;
+      display:grid;place-items:center;
+      color:#fff;font-size:24px;font-weight:800;
+      background:var(--accent);
+      box-shadow:0 12px 30px color-mix(in srgb, var(--accent), transparent 60%);
+      margin:4px 0 18px;
+    }
+    .test-card h3{font-size:21px;line-height:1.25;margin:0 0 8px}
+    .subtitle{font-size:13px;color:var(--muted);margin-bottom:16px;line-height:1.55;min-height:42px}
+    .meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+    .chip{
+      font-size:12px;
+      padding:6px 9px;
+      border-radius:999px;
+      background:#f5f7fb;
+      border:1px solid var(--line);
+      color:#526178;
+      white-space:nowrap;
+    }
+    .desc{font-size:14px;line-height:1.7;color:#46556d;margin:0 0 18px;flex:1}
+    .btn{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      width:100%;
+      padding:13px 16px;
+      border-radius:15px;
+      background:var(--accent);
+      color:#fff;
+      font-weight:700;
+      border:0;
+      cursor:pointer;
+      transition:filter .18s ease, transform .18s ease;
+      box-shadow:0 12px 28px color-mix(in srgb, var(--accent), transparent 72%);
+    }
+    .btn:hover{filter:brightness(1.05);transform:translateY(-1px)}
+    .section{
+      background:#fff;
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:28px;
+      border:1px solid rgba(255,255,255,.75);
+      margin-top:22px;
+    }
+    .section h2{font-size:22px;margin:0 0 16px}
+    .usage{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:14px;
+    }
+    .usage-item{
+      border:1px solid var(--line);
+      background:#f8fbff;
+      border-radius:18px;
+      padding:18px;
+    }
+    .usage-item strong{display:block;font-size:16px;margin-bottom:8px}
+    .usage-item p{margin:0;color:#58677f;line-height:1.7;font-size:14px}
+    .compare{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;font-size:14px}
+    .compare th,.compare td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.65}
+    .compare th{background:#f3f7fd;color:#304057;font-weight:800}
+    .compare tr:last-child td{border-bottom:0}
+    .footer{
+      text-align:center;color:#bfdbfe;margin-top:28px;font-size:13px;line-height:1.7;
+    }
+    .top-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+    .ghost{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:10px 14px;border-radius:999px;
+      border:1px solid rgba(255,255,255,.28);
+      background:rgba(255,255,255,.12);color:#fff;font-size:14px;font-weight:650;
+      backdrop-filter:blur(12px);
+    }
+    @media (max-width:1080px){.grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.hero-panel{max-width:760px}.usage{grid-template-columns:1fr}}
+    @media (max-width:640px){.page{padding:22px 14px 40px}.hero{padding:24px 0}.hero h1{font-size:32px}.grid{grid-template-columns:1fr}.test-card{min-height:auto}.section{padding:20px;overflow-x:auto}.notice{grid-template-columns:1fr}.compare{min-width:760px}}
+    @media print{
+      body{background:#fff}.hero,.footer,.btn,.top-actions{display:none}.page{max-width:none;padding:0}.test-card,.section,.notice{box-shadow:none;border:1px solid #ddd;break-inside:avoid}.grid{grid-template-columns:repeat(2,1fr)}
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">学习风格测评中心 · 四类工具入口</div>
+        <h1>面向课堂教学与学生自我反思的学习偏好测试集合</h1>
+        <p>本页面汇集四种常见学习风格测评工具。学生可根据教师要求选择相应测试，完成后生成个人学习偏好报告；教师可将结果用于教学分组、学习支持、活动设计与个性化指导。</p>
+        <div class="top-actions">
+          <a class="ghost" href="#tests">进入测试入口</a>
+          <a class="ghost" href="#compare">查看工具对比</a>
+        </div>
+      </div>
+      <aside class="hero-panel">
+        <strong>使用定位</strong>
+        <span>这些页面适合作为课堂活动、导学任务、学习策略训练或学生画像的辅助工具。测评结果应理解为“当前学习偏好画像”，不宜作为能力水平、人格类型或学习成败的判断依据。</span>
+      </aside>
+    </section>
+
+    <section class="notice" aria-label="重要说明">
+      <div class="notice-icon">i</div>
+      <div>
+        <h2>重要说明</h2>
+        <p>学习风格测评更适合用于促进学生反思“我通常如何学习”和“我还可以尝试哪些学习方式”。其中 VARK 主要关注学习材料与信息通道偏好，Honey & Mumford 关注行为取向，Felder–Silverman 关注信息加工维度，Kolb 关注体验学习循环。建议结合学习任务表现、课堂观察、作业数据和访谈信息综合判断，避免将学生固定标签化。</p>
+      </div>
+    </section>
+
+    <section id="tests" class="grid" aria-label="四类学习风格测试入口">
+      <article class="test-card" style="--accent:var(--blue)">
+        <div class="badge">V</div>
+        <h3>VARK 学习风格测试</h3>
+        <div class="subtitle">关注学生偏好的信息接收与学习材料形式。</div>
+        <div class="meta">
+          <span class="chip">视觉</span><span class="chip">听觉</span><span class="chip">读写</span><span class="chip">动手</span>
+        </div>
+        <p class="desc">基于 VARK 模型，识别学生在 Visual 视觉、Auditory 听觉、Read/Write 读写、Kinesthetic 动手体验四类学习通道上的偏好，适合作为课程导入、学习策略训练和资源适配的入口。</p>
+        <a class="btn" href="VARK.html0">开始测试 →</a>
+      </article>
+
+      <article class="test-card" style="--accent:var(--purple)">
+        <div class="badge">F</div>
+        <h3>Felder–Silverman 测试</h3>
+        <div class="subtitle">适合分析学生在信息输入、理解和加工上的偏好。</div>
+        <div class="meta">
+          <span class="chip">44题</span><span class="chip">四维度</span><span class="chip">连续谱</span>
+        </div>
+        <p class="desc">包含活跃—反思、感知—直觉、视觉—言语、序列—整体四组维度。适合用于课程资源设计、讲练结合、可视化材料和学习路径支持。</p>
+        <a class="btn" href="Felder_Silverman.html">开始测试 →</a>
+      </article>
+
+      <article class="test-card" style="--accent:var(--green)">
+        <div class="badge">K</div>
+        <h3>Kolb 体验学习测试</h3>
+        <div class="subtitle">基于体验学习循环，关注经验、反思、概念和行动。</div>
+        <div class="meta">
+          <span class="chip">情境排序</span><span class="chip">CE/RO/AC/AE</span><span class="chip">九类型</span>
+        </div>
+        <p class="desc">围绕具体经验、反思观察、抽象概念化、主动实验四个环节生成结果，适合项目式学习、实践课程、反思日志和能力发展活动。</p>
+        <a class="btn" href="Kolb.html">开始测试 →</a>
+      </article>
+
+      <article class="test-card" style="--accent:var(--orange)">
+        <div class="badge">H</div>
+        <h3>Honey &amp; Mumford 测试</h3>
+        <div class="subtitle">关注学习者处理经验与任务时的行为倾向。</div>
+        <div class="meta">
+          <span class="chip">80题</span><span class="chip">四类型</span><span class="chip">行为偏好</span>
+        </div>
+        <p class="desc">结果包括积极型、反思型、理论型、实践型四类倾向。适合用于讨论学生在项目学习、课堂讨论、实践任务和理论学习中的参与方式。</p>
+        <a class="btn" href="Honey_Mumford.html">开始测试 →</a>
+      </article>
+    </section>
+
+    <section id="compare" class="section">
+      <h2>四类测试的定位对比</h2>
+      <table class="compare">
+        <thead>
+          <tr><th>测试类型</th><th>核心关注</th><th>适合场景</th><th>结果使用建议</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>VARK 学习风格测试</strong></td>
+            <td>视觉型、听觉型、读写型、动手体验型四类信息接收与表达偏好。</td>
+            <td>课程导入、多模态资源设计、学习策略训练、学生自评。</td>
+            <td>适合帮助学生理解自己更常使用哪些学习材料形式，同时鼓励多通道学习。</td>
+          </tr>
+          <tr>
+            <td><strong>Honey &amp; Mumford</strong></td>
+            <td>积极型、反思型、理论型、实践型四种学习行为取向。</td>
+            <td>项目式学习、课堂讨论、实践活动、团队协作。</td>
+            <td>可用于解释学生在任务参与、表达、准备和应用中的差异。</td>
+          </tr>
+          <tr>
+            <td><strong>Felder–Silverman</strong></td>
+            <td>信息加工与学习材料偏好，包括视觉/言语、序列/整体等维度。</td>
+            <td>课程资源设计、在线学习平台、学习路径推荐、教学材料优化。</td>
+            <td>适合指导教师提供多模态资源与多路径学习支持。</td>
+          </tr>
+          <tr>
+            <td><strong>Kolb</strong></td>
+            <td>体验学习循环中的经验、反思、概念化和行动偏好。</td>
+            <td>实践课程、案例学习、实习实训、反思日志、项目复盘。</td>
+            <td>适合帮助学生补齐学习循环中的薄弱环节，促进从经验到迁移的完整学习。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <h2>给教师的提醒</h2>
+      <div class="usage">
+        <div class="usage-item">
+          <strong>不要只按类型分组</strong>
+          <p>更建议采用异质分组，让不同偏好的学生在团队中形成互补。</p>
+        </div>
+        <div class="usage-item">
+          <strong>不要只适配偏好</strong>
+          <p>教学不只是迎合学生原有偏好，也要帮助学生发展不熟悉但必要的学习方式。</p>
+        </div>
+        <div class="usage-item">
+          <strong>结合证据使用</strong>
+          <p>测评结果应与学习行为数据、作业质量、课堂表现和学生访谈共同解释。</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">© 学习风格测评中心 · 本页面为教学辅助用途。</div>
+  </main>
+</body>
+</html>

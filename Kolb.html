@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kolb 体验学习风格测评｜非官方教学版</title>
+  <style>
+    :root{
+      --bg1:#f4f7fb; --bg2:#eef7f2; --card:#ffffff; --text:#1c2430; --muted:#687386;
+      --primary:#2f6f73; --primary2:#3a8f7b; --accent:#e7a93f; --line:#dce4ec;
+      --ce:#e86452; --ro:#e7ad3c; --ac:#5877c7; --ae:#4da25f;
+      --shadow:0 18px 50px rgba(32,56,86,.12); --radius:22px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;color:var(--text);background:linear-gradient(135deg,var(--bg1),var(--bg2));line-height:1.65;}
+    .shell{max-width:1180px;margin:0 auto;padding:28px 18px 80px;}
+    .hero{position:relative;overflow:hidden;border-radius:30px;padding:38px;background:linear-gradient(135deg,#173a46,#2f6f73 55%,#7da453);color:#fff;box-shadow:var(--shadow);}
+    .hero:after{content:"";position:absolute;right:-90px;top:-100px;width:360px;height:360px;border-radius:50%;background:rgba(255,255,255,.12)}
+    .hero h1{margin:0 0 10px;font-size:clamp(28px,4vw,48px);letter-spacing:.02em;line-height:1.12;}
+    .hero p{margin:0;max-width:860px;color:rgba(255,255,255,.88);font-size:16px;}
+    .badge-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;position:relative;z-index:1}
+    .badge{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.13);border-radius:999px;font-size:13px;color:#fff;backdrop-filter:blur(5px)}
+    .grid{display:grid;grid-template-columns:320px 1fr;gap:20px;margin-top:20px;align-items:start;}
+    .card{background:rgba(255,255,255,.92);border:1px solid rgba(220,228,236,.9);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;}
+    .sticky{position:sticky;top:16px;}
+    h2{font-size:22px;margin:0 0 14px} h3{font-size:18px;margin:0 0 10px} h4{font-size:15px;margin:0 0 8px;color:#2e3a48}
+    .small{font-size:13px;color:var(--muted)} .muted{color:var(--muted)}
+    label{font-weight:650;font-size:13px;color:#344054;display:block;margin-bottom:6px}
+    input[type="text"]{width:100%;padding:12px 12px;border:1px solid var(--line);border-radius:14px;background:#fff;font-size:15px;outline:none;transition:.2s}
+    input[type="text"]:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(47,111,115,.12)}
+    .form-row{display:grid;gap:12px;margin-top:12px}
+    .progress{height:12px;border-radius:999px;background:#e8eef4;overflow:hidden;margin:12px 0 8px}.progress>div{height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--accent));transition:.25s}
+    .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.stat{padding:12px;border-radius:16px;background:#f5f8fb;border:1px solid #e9eef4}.stat b{display:block;font-size:18px}.stat span{font-size:12px;color:var(--muted)}
+    .mode-list{display:grid;gap:8px;margin-top:14px}.mode{display:flex;align-items:center;gap:9px;font-size:13px;color:#445}.dot{width:12px;height:12px;border-radius:50%;display:inline-block}.ce{background:var(--ce)}.ro{background:var(--ro)}.ac{background:var(--ac)}.ae{background:var(--ae)}
+    .notice{border-left:4px solid var(--accent);background:#fff9ec;border-radius:14px;padding:12px 13px;margin-top:14px;color:#6b4b10;font-size:13px}
+    .page-title{display:flex;justify-content:space-between;gap:14px;align-items:center;margin-bottom:14px}.page-title .pill{border-radius:999px;padding:6px 10px;background:#edf7f4;color:#285e61;font-weight:700;font-size:13px;white-space:nowrap}
+    .question{border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px;background:#fff}.q-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}.q-no{flex:0 0 auto;width:34px;height:34px;border-radius:12px;background:#edf7f4;color:#28646a;display:grid;place-items:center;font-weight:800}.stem{font-weight:800;color:#202b39;line-height:1.55}
+    .rank-grid{display:grid;grid-template-columns:1fr;gap:10px}.rank-option{display:grid;grid-template-columns:46px 1fr 126px;gap:12px;align-items:center;border:1px solid #e5ebf1;border-radius:16px;padding:11px 12px;background:#fbfdfe}.rank-option .tag{font-size:12px;font-weight:800;text-align:center;color:#fff;border-radius:999px;padding:4px 8px}.tag.CE{background:var(--ce)}.tag.RO{background:var(--ro)}.tag.AC{background:var(--ac)}.tag.AE{background:var(--ae)}
+    select{width:100%;border:1px solid var(--line);border-radius:12px;padding:9px 8px;background:#fff;font-weight:700;color:#263241;outline:none}.invalid{border-color:#f29b9b;background:#fff8f8}.q-warning{display:none;margin-top:10px;color:#b42318;font-size:13px}.question.invalid .q-warning{display:block}
+    .nav{display:flex;justify-content:space-between;gap:12px;margin-top:18px;flex-wrap:wrap}.btns{display:flex;gap:10px;flex-wrap:wrap}.btn{appearance:none;border:0;border-radius:14px;padding:11px 16px;font-weight:800;cursor:pointer;background:#ecf1f4;color:#263241;transition:.2s}.btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(32,56,86,.12)}.btn.primary{background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff}.btn.warn{background:#fff1d6;color:#6a4700}.btn.ghost{background:#fff;border:1px solid var(--line)}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+    .answer-card{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:14px}.bubble{height:36px;border-radius:12px;border:1px solid var(--line);background:#fff;color:#5b6675;font-weight:800;cursor:pointer}.bubble.done{background:#e8f5ef;color:#1f6843;border-color:#b8ddca}.bubble.current{outline:3px solid rgba(47,111,115,.18);border-color:var(--primary)}
+    #results{display:none;margin-top:20px}.result-hero{display:grid;grid-template-columns:1fr 280px;gap:18px;align-items:center}.style-name{font-size:34px;line-height:1.1;margin:5px 0;color:#173a46}.chip{display:inline-flex;padding:6px 10px;border-radius:999px;background:#edf7f4;color:#285e61;font-size:13px;font-weight:800;margin:4px 6px 4px 0}.score-table{width:100%;border-collapse:separate;border-spacing:0 8px}.score-table td,.score-table th{text-align:left;padding:10px 12px;background:#f7fafc}.score-table th{font-size:13px;color:#586575}.score-table td:first-child,.score-table th:first-child{border-radius:12px 0 0 12px}.score-table td:last-child,.score-table th:last-child{border-radius:0 12px 12px 0}.mini-bar{height:9px;border-radius:999px;background:#e7edf3;overflow:hidden}.mini-bar>span{display:block;height:100%;border-radius:999px;width:0}
+    .viz-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.canvas-wrap{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px}.canvas-wrap canvas{width:100%;height:300px;display:block}
+    .interpret{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}.interpret .box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}.box ul{margin:8px 0 0 18px;padding:0}.box li{margin:5px 0}.style-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.style-cell{min-height:82px;border-radius:15px;border:1px solid var(--line);padding:10px;background:#fbfdfe;font-size:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#5d6672}.style-cell strong{font-size:14px;color:#253243}.style-cell.active{background:linear-gradient(135deg,#2f6f73,#89aa56);color:#fff;border-color:transparent;box-shadow:0 10px 30px rgba(47,111,115,.22)}.style-cell.active strong{color:#fff}
+    .footer-note{margin-top:18px;font-size:12px;color:#7a8491;text-align:center}.print-only{display:none}
+    @media(max-width:900px){.grid,.result-hero,.viz-grid,.interpret{grid-template-columns:1fr}.sticky{position:static}.rank-option{grid-template-columns:42px 1fr}.rank-option select{grid-column:1 / -1}.hero{padding:26px}.answer-card{grid-template-columns:repeat(4,1fr)}}
+    @media print{body{background:#fff}.hero,.sticky,.nav,.btns,#questionCard,.answer-card,.notice{display:none!important}.shell{padding:0}.card{box-shadow:none;border:0;padding:0}#results{display:block!important}.print-only{display:block}.viz-grid,.interpret{grid-template-columns:1fr 1fr}.canvas-wrap{break-inside:avoid}.result-hero{grid-template-columns:1fr 240px}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="hero">
+      <h1>Kolb 体验学习风格测评</h1>
+      <p>一个面向课堂教学与学生自我反思的非官方中文教学版。它依据体验学习理论中的四个学习环节设计：具体经验、反思观察、抽象概念化、主动实验。结果用于生成“学习偏好画像”，不用于能力判断、心理诊断或正式筛选。</p>
+      <div class="badge-row">
+        <span class="badge">20 个学习情境</span>
+        <span class="badge">四选项强制排序</span>
+        <span class="badge">四环节得分</span>
+        <span class="badge">四象限与九类型画像</span>
+        <span class="badge">报告导出与打印</span>
+        <span class="pill"><a style="--accent:var(--primary)" class="btn" href="index.html">返回首页</a></span>
+      </div>
+    </section>
+
+    <div class="grid">
+      <aside class="card sticky">
+        <h2>测评信息</h2>
+        <div class="form-row">
+          <div><label for="studentName">姓名</label><input type="text" id="studentName" placeholder="请输入姓名"></div>
+          <div><label for="studentClass">班级</label><input type="text" id="studentClass" placeholder="如：2026级1班"></div>
+          <div><label for="studentId">学号</label><input type="text" id="studentId" placeholder="可选"></div>
+        </div>
+        <div class="progress"><div id="progressBar"></div></div>
+        <div class="small"><span id="progressText">已完成 0 / 20 题</span></div>
+        <div class="stats">
+          <div class="stat"><b id="pageStat">1 / 4</b><span>当前页</span></div>
+          <div class="stat"><b id="completeStat">0%</b><span>完成度</span></div>
+        </div>
+        <div class="mode-list">
+          <div class="mode"><span class="dot ce"></span> CE 具体经验：从真实经历、情境和感受中学习</div>
+          <div class="mode"><span class="dot ro"></span> RO 反思观察：通过观察、回顾和多角度思考学习</div>
+          <div class="mode"><span class="dot ac"></span> AC 抽象概念化：通过理论、概念和逻辑结构学习</div>
+          <div class="mode"><span class="dot ae"></span> AE 主动实验：通过行动、试验和应用反馈学习</div>
+        </div>
+        <div class="answer-card" id="answerCard"></div>
+        <div class="notice">每题请将四个选项分别排序为 4、3、2、1：4 = 最符合，1 = 最不符合。每一题四个选项不能使用相同分值。</div>
+      </aside>
+
+      <main>
+        <section class="card" id="questionCard">
+          <div class="page-title">
+            <div>
+              <h2 id="questionTitle">学习情境排序</h2>
+              <div class="small">请根据你的真实学习习惯作答，不需要选择“看起来更好”的答案。</div>
+            </div>
+            <div class="pill" id="pagePill">第 1 页</div>
+          </div>
+          <div id="questionList"></div>
+          <div class="nav">
+            <button class="btn ghost" id="prevBtn" type="button">上一页</button>
+            <div class="btns">
+              <button class="btn warn" id="clearPageBtn" type="button">清空本页</button>
+              <button class="btn" id="saveBtn" type="button">保存进度</button>
+              <button class="btn primary" id="nextBtn" type="button">下一页</button>
+              <button class="btn primary" id="calcBtn" type="button" style="display:none">生成学习风格报告</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" id="results">
+          <div class="print-only"><h1>Kolb 体验学习风格测评报告</h1></div>
+          <div class="result-hero">
+            <div>
+              <div class="small" id="reportMeta">测评报告</div>
+              <div class="style-name" id="mainStyleName">—</div>
+              <div id="resultChips"></div>
+              <p class="muted" id="styleSummary"></p>
+              <div class="btns">
+                <button class="btn primary" type="button" id="copyBtn">复制报告摘要</button>
+                <button class="btn" type="button" id="exportBtn">导出 JSON</button>
+                <button class="btn" type="button" id="printBtn">打印 / 保存 PDF</button>
+                <button class="btn ghost" type="button" id="resetBtn">重新测评</button>
+              </div>
+            </div>
+            <div class="style-grid" id="nineGrid"></div>
+          </div>
+
+          <div class="viz-grid">
+            <div class="canvas-wrap"><h3>四环节雷达图</h3><canvas id="radarCanvas" width="560" height="360"></canvas></div>
+            <div class="canvas-wrap"><h3>体验学习空间定位</h3><canvas id="spaceCanvas" width="560" height="360"></canvas></div>
+          </div>
+
+          <div class="viz-grid">
+            <div class="canvas-wrap"><h3>四环节得分</h3><table class="score-table" id="scoreTable"></table></div>
+            <div class="canvas-wrap"><h3>连续维度</h3><table class="score-table" id="dimensionTable"></table></div>
+          </div>
+
+          <div class="interpret">
+            <div class="box"><h3>你的学习优势</h3><ul id="strengthList"></ul></div>
+            <div class="box"><h3>可能的学习盲区</h3><ul id="riskList"></ul></div>
+            <div class="box"><h3>建议采用的学习策略</h3><ul id="strategyList"></ul></div>
+          </div>
+          <div class="interpret">
+            <div class="box"><h3>适合的课堂活动</h3><ul id="activityList"></ul></div>
+            <div class="box"><h3>教师支持建议</h3><ul id="teacherList"></ul></div>
+            <div class="box"><h3>使用说明</h3><p class="small">本网页为教学用途的非官方中文改编版，题项和计分阈值用于课堂反馈与自我反思，不等同于 Kolb Learning Style Inventory 4.0 的正式商业量表、常模报告或学习灵活性正式评分。</p></div>
+          </div>
+        </section>
+        <div class="footer-note">© 教学演示版｜所有数据仅保存在本机浏览器 localStorage，除手动导出外不会上传。</div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const ITEMS = [
+  {
+    "stem": "当我开始学习一个全新的主题时，我通常会……",
+    "options": {
+      "CE": "先联系自己的真实经历、兴趣或生活中的例子，看看它与我有什么关系。",
+      "RO": "先观察案例、听别人怎么理解，再慢慢形成自己的判断。",
+      "AC": "先弄清核心概念、定义和理论框架，再继续深入。",
+      "AE": "先做一个小任务或小实验，在操作中发现问题。"
+    }
+  },
+  {
+    "stem": "面对一项课程项目，我最愿意……",
+    "options": {
+      "CE": "从真实情境或个人体验切入，先感受问题本身。",
+      "RO": "先收集资料、比较不同方案，再决定怎么做。",
+      "AC": "先搭建分析框架、指标体系或模型，再安排实施。",
+      "AE": "先快速做出一个原型或初稿，再边做边改。"
+    }
+  },
+  {
+    "stem": "课堂上遇到一个复杂案例时，我更倾向于……",
+    "options": {
+      "CE": "关注案例中的人物、情境、情绪和真实处境。",
+      "RO": "从多个角度审视案例，避免过早下结论。",
+      "AC": "用已有理论或概念解释案例背后的机制。",
+      "AE": "提出可执行的解决办法，并判断怎样落地。"
+    }
+  },
+  {
+    "stem": "学习一项新工具或新软件时，我通常会……",
+    "options": {
+      "CE": "先感受界面和使用场景，凭直觉尝试基本功能。",
+      "RO": "先看教程、示范或别人操作，再自己开始。",
+      "AC": "先理解工具的原理、功能结构和操作逻辑。",
+      "AE": "直接做一个任务，在试错中掌握用法。"
+    }
+  },
+  {
+    "stem": "小组讨论中，我经常扮演的角色是……",
+    "options": {
+      "CE": "分享个人感受和具体经历，帮助大家理解真实需求。",
+      "RO": "认真倾听、记录观点，并提醒大家考虑不同立场。",
+      "AC": "梳理概念关系、逻辑结构和论证依据。",
+      "AE": "推动小组明确任务、分工和下一步行动。"
+    }
+  },
+  {
+    "stem": "当老师讲授抽象理论时，我更希望……",
+    "options": {
+      "CE": "能结合真实故事、个人体验或具体情境来讲。",
+      "RO": "能留出时间让我消化、比较和反思。",
+      "AC": "能讲清概念体系、推理过程和理论边界。",
+      "AE": "能安排练习、实验或应用任务来验证理论。"
+    }
+  },
+  {
+    "stem": "完成一次作业后，我最看重的反馈是……",
+    "options": {
+      "CE": "反馈能联系我的实际表达、体验和学习感受。",
+      "RO": "反馈能帮助我回顾过程、发现被忽略的细节。",
+      "AC": "反馈能指出概念理解、逻辑推理和结构问题。",
+      "AE": "反馈能告诉我下一次具体应该怎么改进。"
+    }
+  },
+  {
+    "stem": "面对不确定的问题，我更可能……",
+    "options": {
+      "CE": "先进入情境，感受问题的复杂性和真实影响。",
+      "RO": "先暂停判断，尽量收集更多信息和观点。",
+      "AC": "先抽象出关键变量，建立分析模型。",
+      "AE": "先尝试一个可行方案，通过结果再调整。"
+    }
+  },
+  {
+    "stem": "我认为一次有效的课程活动应该……",
+    "options": {
+      "CE": "能让我产生真实参与感和情境代入感。",
+      "RO": "能让我观察、记录、讨论并进行反思。",
+      "AC": "能让我形成清晰的知识结构和概念理解。",
+      "AE": "能让我完成真实任务并产出可见成果。"
+    }
+  },
+  {
+    "stem": "在准备汇报或展示时，我通常先……",
+    "options": {
+      "CE": "回想自己最有感触的经历或最有代表性的案例。",
+      "RO": "整理资料和他人意见，确认有哪些角度值得呈现。",
+      "AC": "搭建汇报逻辑、概念框架和论证线索。",
+      "AE": "先做出PPT或演示稿，再根据效果反复修改。"
+    }
+  },
+  {
+    "stem": "如果一次学习没有达到预期效果，我会……",
+    "options": {
+      "CE": "关注自己在学习过程中的感受、兴趣和投入状态。",
+      "RO": "复盘学习过程，找出哪些环节没有处理好。",
+      "AC": "分析原因，判断是概念、方法还是策略出了问题。",
+      "AE": "马上调整方法，设计下一次改进尝试。"
+    }
+  },
+  {
+    "stem": "面对一篇较难的学术文章时，我更倾向于……",
+    "options": {
+      "CE": "先找与自己经验或现实问题相关的部分来读。",
+      "RO": "先浏览摘要、图表和结论，再慢慢细读。",
+      "AC": "先抓住理论框架、核心概念和研究逻辑。",
+      "AE": "边读边思考文章的方法或结论能如何被应用。"
+    }
+  },
+  {
+    "stem": "我最容易被哪类学习任务吸引？",
+    "options": {
+      "CE": "情境体验、角色扮演、访谈、实地观察等真实体验任务。",
+      "RO": "案例分析、学习日志、同伴互评、反思报告等观察反思任务。",
+      "AC": "理论建模、概念辨析、文献分析、结构化论证等抽象思维任务。",
+      "AE": "项目开发、实验验证、方案设计、产品迭代等行动实践任务。"
+    }
+  },
+  {
+    "stem": "学习语言、沟通或表达类内容时，我更喜欢……",
+    "options": {
+      "CE": "在真实交流场景中体验表达效果。",
+      "RO": "听别人怎么表达，观察差异后再练习。",
+      "AC": "理解语法、话语结构、表达规则和评价标准。",
+      "AE": "反复开口练习，及时得到反馈并修正。"
+    }
+  },
+  {
+    "stem": "解决数据、程序或技术问题时，我通常会……",
+    "options": {
+      "CE": "先从具体问题和使用体验出发，理解问题发生的情境。",
+      "RO": "先观察报错、记录现象并比较不同可能原因。",
+      "AC": "先分析算法、数据结构或系统逻辑。",
+      "AE": "先尝试修改参数、代码或流程，观察结果变化。"
+    }
+  },
+  {
+    "stem": "当课程要求自主学习时，我更希望平台提供……",
+    "options": {
+      "CE": "真实案例、情境任务和与个人经验相关的学习入口。",
+      "RO": "学习记录、过程回放、同伴观点和反思提示。",
+      "AC": "知识图谱、概念结构、理论说明和系统化资料。",
+      "AE": "练习任务、实验环境、项目模板和即时反馈。"
+    }
+  },
+  {
+    "stem": "遇到与自己原有想法冲突的新观点时，我会……",
+    "options": {
+      "CE": "先判断这个观点是否能解释我的真实经验。",
+      "RO": "先保留判断，观察它在不同情境中是否成立。",
+      "AC": "先分析它的概念基础、推理依据和理论一致性。",
+      "AE": "先尝试把它用于一个实际问题，看是否有效。"
+    }
+  },
+  {
+    "stem": "我对“学会了”的判断通常来自……",
+    "options": {
+      "CE": "我能把知识与自身经验和真实情境联系起来。",
+      "RO": "我能清楚回顾自己的理解变化和思考过程。",
+      "AC": "我能解释原理、建立结构并说清楚为什么。",
+      "AE": "我能用它解决问题、完成任务或改进作品。"
+    }
+  },
+  {
+    "stem": "在跨学科学习中，我更擅长……",
+    "options": {
+      "CE": "从人的需求、真实故事和具体情境中发现问题。",
+      "RO": "整合多方观点，发现不同学科之间的差异与互补。",
+      "AC": "抽象出共同概念、模型和解释框架。",
+      "AE": "把不同知识转化为方案、工具或行动计划。"
+    }
+  },
+  {
+    "stem": "如果要提升自己的学习能力，我最想加强的是……",
+    "options": {
+      "CE": "增加真实体验，让学习更有意义和参与感。",
+      "RO": "提升观察和反思能力，避免只做不想。",
+      "AC": "提升理论化和系统化能力，避免理解零散。",
+      "AE": "提升行动和应用能力，避免只想不做。"
+    }
+  }
+];
+    const MODES = {
+      CE:{label:'具体经验', short:'CE', color:'#e86452'},
+      RO:{label:'反思观察', short:'RO', color:'#e7ad3c'},
+      AC:{label:'抽象概念化', short:'AC', color:'#5877c7'},
+      AE:{label:'主动实验', short:'AE', color:'#4da25f'}
+    };
+    const modeOrder = ['CE','RO','AC','AE'];
+    const perPage = 5;
+    const totalPages = Math.ceil(ITEMS.length / perPage);
+    let currentPage = 1;
+    let answers = {};
+    let latestReport = null;
+
+    const classicStyles = {
+      Diverging:{cn:'发散型 Diverging', desc:'偏向具体经验与反思观察，善于从具体情境中看到多种可能，适合头脑风暴、案例讨论、倾听与个性化反馈。'},
+      Assimilating:{cn:'同化型 Assimilating', desc:'偏向抽象概念化与反思观察，善于把信息组织成清晰的逻辑结构，适合阅读、讲授、理论模型和系统分析。'},
+      Converging:{cn:'聚合型 Converging', desc:'偏向抽象概念化与主动实验，善于把理论用于问题解决，适合实验、模拟、技术任务和方案验证。'},
+      Accommodating:{cn:'顺应型 Accommodating', desc:'偏向具体经验与主动实验，善于在真实任务中行动和调整，适合项目实践、现场任务、合作学习和试错迭代。'}
+    };
+    const nineStyles = {
+      Initiating:{cn:'启动型 Initiating', desc:'倾向于迅速进入情境并采取行动，适合挑战性任务、现场实践和快速推进。'},
+      Experiencing:{cn:'体验型 Experiencing', desc:'重视亲身经历和情境意义，适合沉浸式学习、角色体验和真实案例。'},
+      Imagining:{cn:'想象型 Imagining', desc:'善于从具体经验中观察并想象多种可能，适合头脑风暴、情境分析和开放式讨论。'},
+      Acting:{cn:'行动型 Acting', desc:'行动动机强，能围绕目标推进任务，适合项目执行、团队协作和成果交付。'},
+      Balancing:{cn:'均衡型 Balancing', desc:'能在体验、反思、思考和行动之间保持相对平衡，适应多种学习情境。'},
+      Reflecting:{cn:'反思型 Reflecting', desc:'强调持续观察和反思，善于连接经验与观点，适合学习日志、同伴反馈和案例复盘。'},
+      Deciding:{cn:'决策型 Deciding', desc:'善于使用理论和模型选择解决方案，适合问题诊断、方案比较和技术应用。'},
+      Thinking:{cn:'思考型 Thinking', desc:'重视抽象推理和逻辑分析，适合概念学习、理论建模和结构化论证。'},
+      Analyzing:{cn:'分析型 Analyzing', desc:'善于通过反思把观点整合成模型或系统，适合文献分析、数据解释和系统设计。'}
+    };
+    const suggestions = {
+      CE:{strength:['能快速把知识与真实经验、个人感受和具体情境联系起来。','对案例、故事、访谈、情境模拟等学习材料较敏感。'],risk:['可能过度依赖直观感受，忽视概念抽象和系统推理。','面对高度理论化内容时，可能觉得距离较远。'],strategy:['学习理论前先找一个真实案例或个人经验作为入口。','在笔记中增加“这个知识解释了我经历过的什么现象”。'],activities:['案例讨论','角色扮演','实地观察','访谈任务'],teacher:['先创设问题情境，再引入概念。','鼓励学生用个人经验解释知识，但随后引导其抽象归纳。']},
+      RO:{strength:['善于观察细节、倾听多方观点，并在行动前进行审慎判断。','适合需要比较、复盘、反思和形成综合判断的学习任务。'],risk:['可能因为过度观察和等待而行动较慢。','在限时任务中可能难以及时做出决定。'],strategy:['给反思设置时间边界，形成“观察—结论—行动”的闭环。','使用学习日志记录关键发现和下一步行动。'],activities:['学习日志','同伴互评','案例复盘','观察记录'],teacher:['提供反思提示问题和比较框架。','在讨论后安排明确产出，避免反思停留在想法层面。']},
+      AC:{strength:['善于概念化、系统化和逻辑分析，能把零散信息组织成结构。','适合理论学习、模型构建、研究设计和深度分析。'],risk:['可能过度关注逻辑与概念，忽视人的经验、情境和实际执行。','遇到开放而模糊的问题时可能需要更多结构支持。'],strategy:['每学习一个理论，就配一个应用案例或反例。','用概念图、因果图或框架表整理知识结构。'],activities:['概念图','文献分析','模型建构','理论辩论'],teacher:['讲清概念边界、逻辑关系和理论适用条件。','要求学生把理论转化为应用方案或评价指标。']},
+      AE:{strength:['行动导向强，愿意试验、应用和迭代，能把想法转化为结果。','适合项目制学习、实验验证、产品开发和问题解决。'],risk:['可能过早进入行动，导致前期观察、反思或理论依据不足。','在复杂问题中可能忽略长期影响和多角度分析。'],strategy:['行动前写下假设，行动后根据证据复盘。','每次实践后补充“为什么有效/无效”的理论解释。'],activities:['项目开发','实验验证','方案迭代','原型制作'],teacher:['提供可操作任务和及时反馈。','要求学生说明行动依据，并在实践后进行证据化反思。']}
+    };
+
+    function $(id){ return document.getElementById(id); }
+    function save(){
+      const data = {answers, info:getInfo(), page:currentPage, time:new Date().toISOString()};
+      localStorage.setItem('kolbTeachingLSI', JSON.stringify(data));
+    }
+    function load(){
+      try{
+        const data = JSON.parse(localStorage.getItem('kolbTeachingLSI') || '{}');
+        answers = data.answers || {};
+        currentPage = data.page || 1;
+        if(data.info){ $('studentName').value=data.info.name||''; $('studentClass').value=data.info.className||''; $('studentId').value=data.info.id||''; }
+      }catch(e){ answers={}; currentPage=1; }
+    }
+    function getInfo(){ return {name:$('studentName').value.trim(), className:$('studentClass').value.trim(), id:$('studentId').value.trim()}; }
+    function ranksAreComplete(obj){ return obj && modeOrder.every(m => obj[m]); }
+    function ranksAreUnique(obj){ if(!ranksAreComplete(obj)) return false; return new Set(modeOrder.map(m=>obj[m])).size===4; }
+    function completedCount(){ return ITEMS.reduce((n,_,i)=> n + (ranksAreUnique(answers[i]) ? 1 : 0), 0); }
+
+    function renderAnswerCard(){
+      $('answerCard').innerHTML = ITEMS.map((_,i)=>`<button type="button" class="bubble ${ranksAreUnique(answers[i])?'done':''} ${Math.floor(i/perPage)+1===currentPage?'current':''}" onclick="goToQuestion(${i})">${i+1}</button>`).join('');
+    }
+    window.goToQuestion = function(i){ currentPage=Math.floor(i/perPage)+1; renderPage(); setTimeout(()=>{ const el=document.querySelector(`[data-qindex="${i}"]`); if(el) el.scrollIntoView({behavior:'smooth',block:'center'}); },50); }
+
+    function renderPage(){
+      const start=(currentPage-1)*perPage, end=Math.min(start+perPage, ITEMS.length);
+      $('pagePill').textContent=`第 ${currentPage} / ${totalPages} 页`;
+      $('pageStat').textContent=`${currentPage} / ${totalPages}`;
+      $('questionList').innerHTML = ITEMS.slice(start,end).map((item,offset)=>{
+        const index=start+offset;
+        const selected=answers[index]||{};
+        const opts = modeOrder.map(mode=>`
+          <div class="rank-option">
+            <div class="tag ${mode}">${mode}</div>
+            <div>${item.options[mode]}</div>
+            <select aria-label="第${index+1}题${mode}排序" data-q="${index}" data-mode="${mode}">
+              <option value="">请选择</option>
+              <option value="4" ${selected[mode]==='4'?'selected':''}>4 最符合</option>
+              <option value="3" ${selected[mode]==='3'?'selected':''}>3 较符合</option>
+              <option value="2" ${selected[mode]==='2'?'selected':''}>2 较不符合</option>
+              <option value="1" ${selected[mode]==='1'?'selected':''}>1 最不符合</option>
+            </select>
+          </div>`).join('');
+        return `<article class="question ${selected && ranksAreComplete(selected) && !ranksAreUnique(selected) ? 'invalid':''}" data-qindex="${index}">
+          <div class="q-head"><div class="q-no">${index+1}</div><div class="stem">${item.stem}</div></div>
+          <div class="rank-grid">${opts}</div>
+          <div class="q-warning">本题四个选项必须分别使用 4、3、2、1，不能重复。</div>
+        </article>`;
+      }).join('');
+      document.querySelectorAll('select[data-q]').forEach(sel=>sel.addEventListener('change', onRankChange));
+      $('prevBtn').disabled=currentPage===1;
+      $('nextBtn').style.display=currentPage===totalPages?'none':'inline-block';
+      $('calcBtn').style.display=currentPage===totalPages?'inline-block':'none';
+      updateProgress(); renderAnswerCard(); save();
+    }
+    function onRankChange(e){
+      const q=e.target.dataset.q, mode=e.target.dataset.mode;
+      if(!answers[q]) answers[q]={};
+      answers[q][mode]=e.target.value;
+      const article=document.querySelector(`[data-qindex="${q}"]`);
+      if(article){ article.classList.toggle('invalid', ranksAreComplete(answers[q]) && !ranksAreUnique(answers[q])); }
+      updateProgress(); renderAnswerCard(); save();
+    }
+    function updateProgress(){
+      const done=completedCount(), percent=Math.round(done/ITEMS.length*100);
+      $('progressBar').style.width=percent+'%'; $('progressText').textContent=`已完成 ${done} / ${ITEMS.length} 题`; $('completeStat').textContent=percent+'%';
+    }
+    function validateAll(){
+      const bad=[];
+      for(let i=0;i<ITEMS.length;i++){ if(!ranksAreUnique(answers[i])) bad.push(i+1); }
+      if(bad.length){ alert(`还有题目未完成或排序重复：${bad.slice(0,12).join('、')}${bad.length>12?' 等':''}`); currentPage=Math.ceil(bad[0]/perPage); renderPage(); return false; }
+      return true;
+    }
+    function computeScores(){
+      const scores={CE:0,RO:0,AC:0,AE:0};
+      for(let i=0;i<ITEMS.length;i++) modeOrder.forEach(m=>scores[m]+=Number(answers[i][m]));
+      const x=scores.AC - scores.CE;
+      const y=scores.AE - scores.RO;
+      const mean = modeOrder.reduce((s,m)=>s+scores[m],0)/4;
+      const std = Math.sqrt(modeOrder.reduce((s,m)=>s+Math.pow(scores[m]-mean,2),0)/4);
+      const balance = Math.max(0, Math.min(100, Math.round(100 - (std/22)*100)));
+      const threshold = 8;
+      const xBand = x > threshold ? 'abstract' : (x < -threshold ? 'concrete' : 'middle');
+      const yBand = y > threshold ? 'active' : (y < -threshold ? 'reflective' : 'middle');
+      const gridMap = {
+        'concrete-active':'Initiating','concrete-middle':'Experiencing','concrete-reflective':'Imagining',
+        'middle-active':'Acting','middle-middle':'Balancing','middle-reflective':'Reflecting',
+        'abstract-active':'Deciding','abstract-middle':'Thinking','abstract-reflective':'Analyzing'
+      };
+      const nine = gridMap[`${xBand}-${yBand}`];
+      let classic;
+      if(x>=0 && y>=0) classic='Converging';
+      else if(x>=0 && y<0) classic='Assimilating';
+      else if(x<0 && y>=0) classic='Accommodating';
+      else classic='Diverging';
+      const maxMode = modeOrder.slice().sort((a,b)=>scores[b]-scores[a])[0];
+      return {scores,x,y,balance,nine,classic,maxMode};
+    }
+    function fillList(id, arr){ $(id).innerHTML = arr.map(x=>`<li>${x}</li>`).join(''); }
+    function generateReport(){
+      if(!validateAll()) return;
+      const res=computeScores(), info=getInfo(); latestReport={...res, info, answers, generatedAt:new Date().toLocaleString()};
+      $('results').style.display='block';
+      $('reportMeta').textContent=`${info.name||'未填写姓名'} ${info.className?`｜${info.className}`:''} ${info.id?`｜${info.id}`:''}｜生成时间：${latestReport.generatedAt}`;
+      $('mainStyleName').textContent = nineStyles[res.nine].cn;
+      $('resultChips').innerHTML = `<span class="chip">四象限：${classicStyles[res.classic].cn}</span><span class="chip">主导环节：${MODES[res.maxMode].label}</span><span class="chip">AC-CE：${res.x}</span><span class="chip">AE-RO：${res.y}</span><span class="chip">四环节均衡度：${res.balance}</span>`;
+      $('styleSummary').textContent = `${nineStyles[res.nine].desc} 参考四象限结果：${classicStyles[res.classic].desc}`;
+      renderNineGrid(res.nine); renderScoreTable(res); renderDimensionTable(res); renderLists(res); drawRadar(res.scores); drawSpace(res.x,res.y,res.nine); save(); setTimeout(()=>$('results').scrollIntoView({behavior:'smooth'}),80);
+    }
+    function renderNineGrid(active){
+      const order=['Initiating','Experiencing','Imagining','Acting','Balancing','Reflecting','Deciding','Thinking','Analyzing'];
+      $('nineGrid').innerHTML = order.map(k=>`<div class="style-cell ${k===active?'active':''}"><strong>${nineStyles[k].cn.split(' ')[0]}</strong><span>${k}</span></div>`).join('');
+    }
+    function renderScoreTable(res){
+      $('scoreTable').innerHTML = `<tr><th>环节</th><th>得分</th><th>相对强度</th></tr>` + modeOrder.map(m=>`<tr><td><strong>${m}</strong> ${MODES[m].label}</td><td>${res.scores[m]}</td><td><div class="mini-bar"><span style="width:${res.scores[m]/80*100}%;background:${MODES[m].color}"></span></div></td></tr>`).join('');
+    }
+    function renderDimensionTable(res){
+      const grasp = res.x===0?'体验—抽象均衡':(res.x>0?'更偏抽象概念化 AC':'更偏具体经验 CE');
+      const transform = res.y===0?'行动—反思均衡':(res.y>0?'更偏主动实验 AE':'更偏反思观察 RO');
+      $('dimensionTable').innerHTML = `<tr><th>维度</th><th>分值</th><th>解释</th></tr>
+        <tr><td>AC - CE</td><td>${res.x}</td><td>${grasp}</td></tr>
+        <tr><td>AE - RO</td><td>${res.y}</td><td>${transform}</td></tr>
+        <tr><td>四环节均衡度</td><td>${res.balance}</td><td>教学版指标，越高说明四个学习环节越均衡。</td></tr>`;
+    }
+    function renderLists(res){
+      const primary=res.maxMode;
+      fillList('strengthList', suggestions[primary].strength.concat([nineStyles[res.nine].desc]));
+      fillList('riskList', suggestions[primary].risk.concat(['学习风格不是固定能力，建议有意识地补足不常用的学习环节。']));
+      fillList('strategyList', suggestions[primary].strategy.concat(['按“体验—反思—概念化—行动”的完整循环安排学习任务。']));
+      fillList('activityList', suggestions[primary].activities);
+      fillList('teacherList', suggestions[primary].teacher.concat(['评价时关注学习过程和策略调整，而不仅看最终得分。']));
+    }
+    function drawRadar(scores){
+      const canvas=$('radarCanvas'), ctx=canvas.getContext('2d'), W=canvas.width,H=canvas.height; ctx.clearRect(0,0,W,H);
+      const cx=W/2, cy=H/2+8, r=120, labels=['CE','RO','AC','AE'];
+      ctx.font='14px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+      for(let level=1;level<=4;level++){ const rr=r*level/4; ctx.beginPath(); labels.forEach((_,i)=>{ const a=-Math.PI/2+i*2*Math.PI/4; const x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr; i?ctx.lineTo(x,y):ctx.moveTo(x,y);}); ctx.closePath(); ctx.strokeStyle='#dfe6ee'; ctx.stroke(); }
+      labels.forEach((m,i)=>{ const a=-Math.PI/2+i*2*Math.PI/4; ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r); ctx.strokeStyle='#edf1f5'; ctx.stroke(); ctx.fillStyle=MODES[m].color; ctx.fillText(`${m} ${MODES[m].label}`,cx+Math.cos(a)*(r+36),cy+Math.sin(a)*(r+28)); });
+      ctx.beginPath(); labels.forEach((m,i)=>{ const val=scores[m]/80; const a=-Math.PI/2+i*2*Math.PI/4; const x=cx+Math.cos(a)*r*val,y=cy+Math.sin(a)*r*val; i?ctx.lineTo(x,y):ctx.moveTo(x,y); }); ctx.closePath(); ctx.fillStyle='rgba(47,111,115,.22)'; ctx.fill(); ctx.strokeStyle='#2f6f73'; ctx.lineWidth=3; ctx.stroke(); ctx.lineWidth=1;
+      labels.forEach((m,i)=>{ const val=scores[m]/80; const a=-Math.PI/2+i*2*Math.PI/4; const x=cx+Math.cos(a)*r*val,y=cy+Math.sin(a)*r*val; ctx.beginPath(); ctx.arc(x,y,5,0,Math.PI*2); ctx.fillStyle=MODES[m].color; ctx.fill(); });
+    }
+    function drawSpace(x,y,nine){
+      const canvas=$('spaceCanvas'), ctx=canvas.getContext('2d'), W=canvas.width,H=canvas.height; ctx.clearRect(0,0,W,H);
+      const pad=54, left=pad,right=W-pad,top=30,bottom=H-50,cx=(left+right)/2,cy=(top+bottom)/2;
+      ctx.fillStyle='#fbfdfe'; ctx.fillRect(left,top,right-left,bottom-top); ctx.strokeStyle='#dce4ec'; ctx.strokeRect(left,top,right-left,bottom-top);
+      ctx.strokeStyle='#c7d0da'; ctx.beginPath(); ctx.moveTo(cx,top); ctx.lineTo(cx,bottom); ctx.moveTo(left,cy); ctx.lineTo(right,cy); ctx.stroke();
+      ctx.font='13px sans-serif'; ctx.fillStyle='#5f6b7a'; ctx.textAlign='center'; ctx.fillText('具体经验 CE',cx,top-12); ctx.fillText('抽象概念化 AC',cx,bottom+28); ctx.save(); ctx.translate(left-34,cy); ctx.rotate(-Math.PI/2); ctx.fillText('主动实验 AE',0,0); ctx.restore(); ctx.save(); ctx.translate(right+34,cy); ctx.rotate(Math.PI/2); ctx.fillText('反思观察 RO',0,0); ctx.restore();
+      const cells=[['Initiating','Experiencing','Imagining'],['Acting','Balancing','Reflecting'],['Deciding','Thinking','Analyzing']];
+      const cw=(right-left)/3,ch=(bottom-top)/3; ctx.font='12px sans-serif';
+      cells.forEach((row,r)=>row.forEach((k,c)=>{ ctx.fillStyle=k===nine?'rgba(47,111,115,.16)':'rgba(255,255,255,.4)'; ctx.fillRect(left+c*cw,top+r*ch,cw,ch); ctx.strokeStyle='#edf1f5'; ctx.strokeRect(left+c*cw,top+r*ch,cw,ch); ctx.fillStyle=k===nine?'#173a46':'#8a94a3'; ctx.fillText(nineStyles[k].cn.split(' ')[0],left+c*cw+cw/2,top+r*ch+ch/2); }));
+      const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+      const px = cx + clamp(y,-60,60)/60*(right-left)/2; // active left? Actually label active is left; invert below
+      const py = cy + clamp(x,-60,60)/60*(bottom-top)/2;
+      const realX = cx - clamp(y,-60,60)/60*(right-left)/2;
+      const realY = cy + clamp(x,-60,60)/60*(bottom-top)/2;
+      ctx.beginPath(); ctx.arc(realX,realY,9,0,Math.PI*2); ctx.fillStyle='#e86452'; ctx.fill(); ctx.lineWidth=4; ctx.strokeStyle='rgba(232,100,82,.24)'; ctx.stroke(); ctx.lineWidth=1; ctx.fillStyle='#263241'; ctx.font='13px sans-serif'; ctx.fillText(`你的位置：${nineStyles[nine].cn.split(' ')[0]}`,realX,realY-18);
+    }
+    function reportText(){
+      if(!latestReport) return '';
+      const r=latestReport, info=r.info;
+      return `Kolb体验学习风格测评报告\n姓名：${info.name||'未填写'}\n班级：${info.className||'未填写'}\n学号：${info.id||'未填写'}\n生成时间：${r.generatedAt}\n\n主要学习偏好：${nineStyles[r.nine].cn}\n四象限类型：${classicStyles[r.classic].cn}\n主导学习环节：${MODES[r.maxMode].label}\n\n得分：CE具体经验 ${r.scores.CE}，RO反思观察 ${r.scores.RO}，AC抽象概念化 ${r.scores.AC}，AE主动实验 ${r.scores.AE}\n连续维度：AC-CE=${r.x}，AE-RO=${r.y}，四环节均衡度=${r.balance}\n\n解释：${nineStyles[r.nine].desc} ${classicStyles[r.classic].desc}\n\n说明：本结果为教学用途的学习偏好画像，不用于能力判断、心理诊断或正式筛选。`;
+    }
+    $('prevBtn').addEventListener('click',()=>{ if(currentPage>1){currentPage--;renderPage();} });
+    $('nextBtn').addEventListener('click',()=>{ if(currentPage<totalPages){currentPage++;renderPage();} });
+    $('clearPageBtn').addEventListener('click',()=>{ const start=(currentPage-1)*perPage,end=Math.min(start+perPage,ITEMS.length); for(let i=start;i<end;i++) delete answers[i]; renderPage(); });
+    $('saveBtn').addEventListener('click',()=>{ save(); alert('已保存到本机浏览器。'); });
+    $('calcBtn').addEventListener('click',generateReport);
+    $('copyBtn').addEventListener('click',async()=>{ try{ await navigator.clipboard.writeText(reportText()); alert('报告摘要已复制。'); }catch(e){ alert('复制失败，请手动选择报告文本。'); } });
+    $('exportBtn').addEventListener('click',()=>{ if(!latestReport) return; const blob=new Blob([JSON.stringify(latestReport,null,2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`kolb_learning_style_report_${Date.now()}.json`; a.click(); URL.revokeObjectURL(a.href); });
+    $('printBtn').addEventListener('click',()=>window.print());
+    $('resetBtn').addEventListener('click',()=>{ if(confirm('确定要清空当前作答并重新测评吗？')){ answers={}; latestReport=null; localStorage.removeItem('kolbTeachingLSI'); $('results').style.display='none'; currentPage=1; renderPage(); } });
+    ['studentName','studentClass','studentId'].forEach(id=>$(id).addEventListener('input',save));
+    load(); renderPage();
+  </script>
+</body>
+</html>

@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>学习风格测评系统｜Honey & Mumford</title>
+  <style>
+    :root {
+      --bg: #f6f8ff;
+      --card: rgba(255, 255, 255, .92);
+      --text: #172033;
+      --muted: #667085;
+      --subtle: #8a94a6;
+      --line: rgba(23, 32, 51, .12);
+      --primary: #315efb;
+      --primary-2: #7c3aed;
+      --success: #12b76a;
+      --warning: #f79009;
+      --danger: #f04438;
+      --blue: #2563eb;
+      --orange: #f97316;
+      --green: #16a34a;
+      --purple: #7c3aed;
+      --shadow: 0 24px 70px rgba(38, 51, 77, .14);
+      --shadow-soft: 0 14px 40px rgba(38, 51, 77, .10);
+      --radius: 24px;
+      --radius-sm: 16px;
+      --max: 1180px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 6% 8%, rgba(49, 94, 251, .16), transparent 30%),
+        radial-gradient(circle at 94% 4%, rgba(124, 58, 237, .14), transparent 34%),
+        radial-gradient(circle at 55% 92%, rgba(18, 183, 106, .12), transparent 32%),
+        linear-gradient(180deg, #fbfcff 0%, #f2f5ff 52%, #eef3ff 100%);
+    }
+    a { color: inherit; }
+    .page { width: min(var(--max), calc(100% - 36px)); margin: 0 auto; padding: 28px 0 72px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 28px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 900; letter-spacing: .2px; }
+    .logo {
+      width: 44px; height: 44px; border-radius: 15px; display: grid; place-items: center;
+      color: #fff; background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      box-shadow: 0 14px 34px rgba(49, 94, 251, .30); font-size: 20px;
+    }
+    .top-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 9px 13px; border-radius: 999px;
+      border: 1px solid var(--line); color: var(--muted); background: rgba(255,255,255,.72);
+      backdrop-filter: blur(16px); font-size: 13px;
+    }
+    .hero { display: grid; grid-template-columns: 1.08fr .92fr; gap: 26px; margin-bottom: 26px; }
+    .card {
+      background: var(--card); border: 1px solid rgba(255, 255, 255, .72); border-radius: var(--radius);
+      box-shadow: var(--shadow); backdrop-filter: blur(18px);
+    }
+    .hero-main { padding: 42px; position: relative; overflow: hidden; min-height: 350px; }
+    .hero-main::after {
+      content: ""; position: absolute; right: -110px; top: -110px; width: 340px; height: 340px;
+      border-radius: 50%; background: radial-gradient(circle, rgba(49,94,251,.18), transparent 68%);
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 999px;
+      background: rgba(49, 94, 251, .10); color: var(--primary); font-weight: 800; font-size: 13px; margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(32px, 5vw, 58px); line-height: 1.05; letter-spacing: -1.8px; margin: 0 0 18px; }
+    .lead { font-size: 17px; line-height: 1.85; color: var(--muted); max-width: 760px; margin: 0; }
+    .hero-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 28px; }
+    .metric { padding: 16px; border: 1px solid var(--line); border-radius: 18px; background: rgba(255,255,255,.62); }
+    .metric strong { display: block; font-size: 24px; }
+    .metric span { display: block; color: var(--muted); font-size: 13px; margin-top: 4px; }
+    .hero-side { padding: 24px; display: grid; gap: 16px; }
+    .notice {
+      padding: 18px; border-radius: 20px; border: 1px solid rgba(247,144,9,.26);
+      background: linear-gradient(180deg, rgba(255, 250, 235, .95), rgba(255,255,255,.86)); color: #7a4a00;
+    }
+    .notice h3, .mini-card h3 { margin: 0 0 8px; font-size: 17px; }
+    .notice p, .mini-card p { margin: 0; color: var(--muted); line-height: 1.75; font-size: 14px; }
+    .mini-card { padding: 18px; border-radius: 20px; border: 1px solid var(--line); background: rgba(255,255,255,.68); }
+    .layout { display: grid; grid-template-columns: 316px 1fr; gap: 24px; align-items: start; }
+    .sidebar { position: sticky; top: 18px; display: grid; gap: 16px; }
+    .panel { padding: 20px; border-radius: var(--radius); background: rgba(255,255,255,.88); border: 1px solid rgba(255,255,255,.72); box-shadow: var(--shadow-soft); }
+    .panel-title { margin: 0 0 14px; font-size: 18px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .progress-line { height: 12px; background: rgba(49,94,251,.10); border-radius: 999px; overflow: hidden; margin: 10px 0 10px; }
+    .progress-fill { width: 0%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--primary), var(--primary-2)); transition: width .35s ease; }
+    .progress-meta { display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: 13px; }
+    .student-fields { display: grid; gap: 12px; }
+    label.field { display: grid; gap: 7px; color: var(--muted); font-size: 13px; font-weight: 700; }
+    input[type="text"] {
+      width: 100%; border: 1px solid var(--line); border-radius: 13px; padding: 12px 13px; font: inherit;
+      background: rgba(255,255,255,.9); outline: none; transition: border .2s, box-shadow .2s;
+    }
+    input[type="text"]:focus { border-color: rgba(49,94,251,.55); box-shadow: 0 0 0 4px rgba(49,94,251,.10); }
+    .answer-map { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; }
+    .map-btn {
+      border: 1px solid var(--line); background: rgba(255,255,255,.72); border-radius: 10px; height: 34px; cursor: pointer; font-weight: 800; color: var(--muted);
+    }
+    .map-btn.current { border-color: rgba(49,94,251,.55); color: var(--primary); background: rgba(49,94,251,.09); }
+    .map-btn.answered { background: rgba(18,183,106,.12); border-color: rgba(18,183,106,.34); color: #087443; }
+    .main { display: grid; gap: 18px; }
+    .quiz-card { padding: 26px; border-radius: var(--radius); background: rgba(255,255,255,.92); border: 1px solid rgba(255,255,255,.72); box-shadow: var(--shadow); }
+    .quiz-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; margin-bottom: 18px; }
+    .quiz-head h2 { margin: 0 0 6px; font-size: 24px; }
+    .quiz-head p { margin: 0; color: var(--muted); line-height: 1.7; }
+    .page-tag { flex: 0 0 auto; border-radius: 999px; padding: 10px 14px; background: rgba(49,94,251,.10); color: var(--primary); font-weight: 900; }
+    .questions { display: grid; gap: 14px; }
+    .question-card {
+      padding: 18px; border-radius: 20px; border: 1px solid var(--line); background: rgba(255,255,255,.70);
+      transition: transform .18s ease, box-shadow .18s ease, border .18s ease;
+    }
+    .question-card:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(38, 51, 77, .08); }
+    .q-top { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+    .q-num {
+      flex: 0 0 auto; width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center;
+      background: linear-gradient(135deg, rgba(49,94,251,.14), rgba(124,58,237,.12)); color: var(--primary); font-weight: 900;
+    }
+    .q-text { line-height: 1.75; font-size: 16px; padding-top: 4px; }
+    .options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .option { position: relative; display: block; cursor: pointer; }
+    .option input { position: absolute; opacity: 0; pointer-events: none; }
+    .option span {
+      display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px;
+      border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,.74); color: var(--muted); font-weight: 800;
+      transition: border .18s, background .18s, transform .18s, color .18s;
+    }
+    .option input:checked + span { border-color: rgba(49,94,251,.60); color: var(--primary); background: rgba(49,94,251,.10); box-shadow: inset 0 0 0 1px rgba(49,94,251,.20); }
+    .option:hover span { transform: translateY(-1px); }
+    .nav-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
+    .btn {
+      border: 0; border-radius: 14px; padding: 12px 16px; font-weight: 900; font-size: 15px; cursor: pointer; font-family: inherit;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: transform .18s, box-shadow .18s, opacity .18s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+    .btn-primary { color: #fff; background: linear-gradient(135deg, var(--primary), var(--primary-2)); box-shadow: 0 12px 28px rgba(49,94,251,.25); }
+    .btn-secondary { color: var(--text); background: rgba(255,255,255,.9); border: 1px solid var(--line); }
+    .btn-ghost { color: var(--muted); background: transparent; border: 1px solid var(--line); }
+    .result { display: none; }
+    .result.show { display: block; }
+    .result-grid { display: grid; grid-template-columns: .98fr 1.02fr; gap: 18px; margin-top: 18px; }
+    .result-card { padding: 22px; }
+    .dominant { display: flex; align-items: center; justify-content: space-between; gap: 16px; border-radius: 22px; padding: 22px; background: linear-gradient(135deg, rgba(49,94,251,.10), rgba(124,58,237,.10)); border: 1px solid rgba(49,94,251,.16); }
+    .dominant h2 { margin: 0 0 8px; font-size: 26px; }
+    .dominant p { margin: 0; color: var(--muted); line-height: 1.7; }
+    .score-badge { flex: 0 0 auto; width: 88px; height: 88px; border-radius: 28px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, var(--primary), var(--primary-2)); box-shadow: 0 18px 40px rgba(49,94,251,.23); font-size: 26px; font-weight: 950; }
+    .bars { display: grid; gap: 12px; }
+    .bar-row { display: grid; grid-template-columns: 72px 1fr 48px; gap: 10px; align-items: center; }
+    .bar-name { font-weight: 900; }
+    .bar-track { height: 13px; border-radius: 999px; background: rgba(23,32,51,.08); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: inherit; width: 0%; transition: width .6s ease; }
+    .bar-val { font-variant-numeric: tabular-nums; color: var(--muted); text-align: right; font-weight: 800; }
+    canvas { max-width: 100%; }
+    .style-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 18px; }
+    .style-card { padding: 18px; border-radius: 20px; border: 1px solid var(--line); background: rgba(255,255,255,.76); }
+    .style-card h3 { margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
+    .style-card p { margin: 0; color: var(--muted); line-height: 1.75; font-size: 14px; }
+    .dot { width: 10px; height: 10px; border-radius: 999px; display: inline-block; }
+    .suggestions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; }
+    .suggestion { padding: 16px; border-radius: 18px; border: 1px solid var(--line); background: rgba(255,255,255,.76); }
+    .suggestion strong { display: block; margin-bottom: 7px; }
+    .suggestion span { color: var(--muted); line-height: 1.65; font-size: 14px; }
+    .result-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+    .toast {
+      position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(20px);
+      background: rgba(23,32,51,.92); color: #fff; padding: 12px 16px; border-radius: 999px; opacity: 0; pointer-events: none;
+      transition: opacity .25s, transform .25s; box-shadow: 0 18px 40px rgba(23,32,51,.22); z-index: 20;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .hidden { display: none !important; }
+    .small-note { color: var(--muted); font-size: 13px; line-height: 1.7; }
+
+    @media (max-width: 980px) {
+      .hero, .layout, .result-grid { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .hero-main { padding: 30px; }
+      .style-cards, .suggestions { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .page { width: min(100% - 22px, var(--max)); padding-top: 16px; }
+      .topbar, .quiz-head, .dominant { align-items: stretch; flex-direction: column; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .options { grid-template-columns: 1fr; }
+      .answer-map { grid-template-columns: repeat(5, 1fr); }
+      .hero-main, .quiz-card, .panel { padding: 18px; }
+      h1 { letter-spacing: -1px; }
+    }
+    @media print {
+      body { background: #fff; }
+      .topbar, .hero, .sidebar, .quiz-card, .result-actions { display: none !important; }
+      .page { width: 100%; padding: 0; }
+      .card, .result-card { box-shadow: none; border: 1px solid #ddd; }
+      .result { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand"><div class="logo">学</div><div>学习风格测评系统</div></div>
+      <div class="top-actions">
+        <span class="pill"><a style="--accent:var(--primary)" class="btn" href="index.html">返回首页</a></span>
+        <span class="pill">80题 · 8页</span>
+        <span class="pill">四类学习偏好画像</span>
+        <span class="pill">纯前端 · 可本地运行</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="card hero-main">
+        <span class="eyebrow">Honey & Mumford Learning Styles Questionnaire</span>
+        <h1>学习风格测评与反馈</h1>
+        <p class="lead">本工具用于帮助学生了解自己在学习过程中的相对偏好，包括积极型、反思型、理论型和实践型。结果适合用于课堂导入、学习方法讨论和自我反思，不建议作为分班、评价或能力判断依据。</p>
+        <div class="hero-grid">
+          <div class="metric"><strong>80</strong><span>测评题目</span></div>
+          <div class="metric"><strong>4</strong><span>学习风格维度</span></div>
+          <div class="metric"><strong>20</strong><span>每类满分</span></div>
+        </div>
+      </div>
+      <aside class="card hero-side">
+        <div class="notice">
+          <h3>使用提醒</h3>
+          <p>请根据平时真实表现作答，不必追求“好答案”。本测评呈现的是学习偏好画像，不代表固定人格或学习能力。</p>
+        </div>
+        <div class="mini-card">
+          <h3>适用场景</h3>
+          <p>适合在学习风格课程、学习方法指导、新生研讨课、教师教学设计讨论中使用。</p>
+        </div>
+        <div class="mini-card">
+          <h3>结果输出</h3>
+          <p>完成后自动生成得分、主要风格、雷达图、条形图、学习建议，并支持复制摘要、导出 JSON 和打印保存 PDF。</p>
+        </div>
+      </aside>
+    </section>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <section class="panel">
+          <h3 class="panel-title">测评进度 <span id="progressText">0/80</span></h3>
+          <div class="progress-line"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="progress-meta"><span id="pageText">第 1 / 8 页</span><span id="percentText">0%</span></div>
+        </section>
+
+        <section class="panel">
+          <h3 class="panel-title">学生信息</h3>
+          <div class="student-fields">
+            <label class="field">姓名<input id="studentName" type="text" placeholder="可选，例如：张三" /></label>
+            <label class="field">班级<input id="studentClass" type="text" placeholder="可选，例如：2026级1班" /></label>
+            <label class="field">学号<input id="studentId" type="text" placeholder="可选" /></label>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h3 class="panel-title">答题卡</h3>
+          <div class="answer-map" id="answerMap"></div>
+          <p class="small-note">点击题号可快速跳转。绿色代表已作答。</p>
+        </section>
+      </aside>
+
+      <main class="main">
+        <section class="quiz-card" id="quizCard">
+          <div class="quiz-head">
+            <div>
+              <h2>请完成当前页题目</h2>
+              <p>每题选择“赞同”或“反对”。系统会自动保存当前浏览器中的作答进度。</p>
+            </div>
+            <div class="page-tag" id="pageTag">第 1 页</div>
+          </div>
+          <div class="questions" id="questionsContainer"></div>
+          <div class="nav-row">
+            <button class="btn btn-secondary" id="prevBtn" type="button">← 上一页</button>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+              <button class="btn btn-ghost" id="clearBtn" type="button">清空当前页</button>
+              <button class="btn btn-primary hidden" id="submitBtn" type="button">生成测评报告</button>
+            </div>
+            <button class="btn btn-secondary" id="nextBtn" type="button">下一页 →</button>
+          </div>
+        </section>
+
+        <section class="card result" id="resultSection">
+          <div class="quiz-card" style="box-shadow:none; border:0; background:transparent; padding:26px;">
+            <div class="dominant">
+              <div>
+                <h2 id="dominantTitle">测评结果</h2>
+                <p id="dominantDesc"></p>
+              </div>
+              <div class="score-badge" id="dominantScore">0</div>
+            </div>
+            <div class="result-grid">
+              <div class="result-card">
+                <h3>学习风格雷达图</h3>
+                <canvas id="radarCanvas" width="520" height="420" aria-label="学习风格雷达图"></canvas>
+              </div>
+              <div class="result-card">
+                <h3>各维度得分</h3>
+                <div class="bars" id="bars"></div>
+                <p class="small-note">每个维度满分 20 分。得分越高，表示该类学习偏好越明显。</p>
+              </div>
+            </div>
+            <div class="style-cards" id="styleCards"></div>
+            <div class="suggestions" id="suggestions"></div>
+            <div class="result-actions">
+              <button class="btn btn-primary" id="copyBtn" type="button">复制报告摘要</button>
+              <button class="btn btn-secondary" id="exportBtn" type="button">导出 JSON</button>
+              <button class="btn btn-secondary" id="printBtn" type="button">打印 / 保存 PDF</button>
+              <button class="btn btn-ghost" id="resetBtn" type="button">重新测评</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <div class="toast" id="toast">已完成</div>
+
+  <script>
+    const QUESTIONS = [
+  "我对什么是对与错、好与坏有强烈的信念。",
+  "我常常在没有考虑后果的情况下行动。",
+  "我倾向于使用循序渐进的方法解决问题。",
+  "我认为正式的程序和政策限制了人们。",
+  "我以直接表达自己的想法而著称。",
+  "我常发现基于感觉的行动与经过仔细思考和分析的行动同样可靠。",
+  "我喜欢有时间充分准备和执行的工作类型。",
+  "我经常质疑他人的基本假设。",
+  "最重要的是某件事情在实践中是否有效。",
+  "我积极寻求新的体验。",
+  "当我听到一个新想法或新方法时，我会立即思考如何在实践中应用它。",
+  "我热衷于自律，例如控制饮食、定期锻炼、坚持固定的生活规律等。",
+  "我以做事彻底而自豪。",
+  "我与逻辑性、分析性（理性）的人相处最好，对即兴（冲动）、非理性的人不太适应。",
+  "我在解读手头数据时非常谨慎，避免仓促下结论。",
+  "我喜欢权衡多种选择后再谨慎做出决定。",
+  "相比于实际的想法，我更容易被新奇的、不寻常的点子吸引。",
+  "我不喜欢杂乱无章的东西，喜欢把事物放入连贯的框架。",
+  "只要我认为现有的程序和政策是高效完成工作的方法，我就接受并坚持它们。",
+  "我喜欢把自己的行动与某种一般原则联系起来。",
+  "在讨论中我喜欢直奔主题。",
+  "在工作中我倾向于与人保持疏远、较为正式的关系。",
+  "面对新颖而不同的挑战我会感到兴奋。",
+  "我喜欢有趣、随性的朋友。",
+  "在得出结论之前，我会注重每一个细节。",
+  "我很难即兴提出点子。",
+  "我相信应该直接切入正题。",
+  "我小心谨慎，避免过快得出结论。",
+  "我倾向于拥有尽可能多的信息来源——数据越多越好。",
+  "不认真严肃对待事情的轻率的人常常让我恼火。",
+  "我会先聆听他人的观点再提出自己的意见。",
+  "我倾向于坦率表达自己的感受。",
+  "在讨论中，我喜欢观察其他参与者的策略和动作。",
+  "我更喜欢即兴灵活地应对事件，而不是事先计划。",
+  "我喜欢网络分析、流程图、分支程序、应急计划等技术。",
+  "如果为了赶紧完成工作而不得不匆忙赶工，我会感到焦虑。",
+  "我倾向于从实际价值来评判他人的想法。",
+  "安静、深思熟虑的人往往让我感到不自在。",
+  "催促事情的人经常让我感到恼火。",
+  "享受当下比回顾过去或考虑未来更重要。",
+  "我认为基于对所有信息的彻底分析做出的决定比凭直觉做出的决定更可靠。",
+  "我倾向于追求完美。",
+  "在讨论中，我经常提出很多即兴的想法。",
+  "在会议上，我提出切实可行的想法。",
+  "很多时候，规则就是用来打破的。",
+  "我更喜欢从局外人的角度审视问题并考虑各种观点。",
+  "我常常能看出他人论点中的矛盾和弱点。",
+  "总体来说我说得比听得多。",
+  "我常常能看到更好、更实际的完成任务的方法。",
+  "我认为书面报告应该简洁明了。",
+  "我相信理性、逻辑思维应该占上风。",
+  "我倾向于与人讨论具体的事情，而不是闲聊。",
+  "我喜欢实际看待问题的人，而不是理论化的人。",
+  "在讨论中，我对无关和跑题的内容会感到不耐烦。",
+  "如果我需要写报告，我往往会写很多草稿再确定最终版本。",
+  "我热衷于尝试事物以检验其实际效果。",
+  "我热衷于通过逻辑方式得出结论。",
+  "我喜欢成为那个话最多的人。",
+  "在讨论中，我经常扮演现实主义者的角色，让大家集中讨论要点，避免异想天开。",
+  "我喜欢在下决心之前考虑很多不同的选择。",
+  "在与他人讨论时，我常常是最冷静客观的那一个。",
+  "在讨论中，我更可能保持低调，而不是带头发言。",
+  "我喜欢把当前的行动与长期的大局联系起来。",
+  "当事情出了差错，我乐于将其视为经验并一笑置之。",
+  "我倾向于认为狂野、随性的想法不切实际而予以拒绝。",
+  "最好先仔细思考再行动。",
+  "总体而言，我更多地倾听而不是说话。",
+  "对于那些难以采用逻辑思考的人，我往往比较苛刻。",
+  "大多数时候，我认为结果可以证明手段的合理性。",
+  "只要能完成工作，我不介意伤害他人的感情。",
+  "我觉得制定具体目标和计划的形式很令人窒息。",
+  "我通常是为聚会带来活力的人之一。",
+  "我会做任何权宜之计来完成任务。",
+  "我很快就会对循规蹈矩、细致的工作感到厌烦。",
+  "我热衷于探究支撑事物和事件的基本假设、原则和理论。",
+  "我总是很想知道别人怎么想。",
+  "我喜欢会议按既定议程有条不紊地进行。",
+  "我避免主观或模糊的话题。",
+  "我喜欢危机情境中的戏剧性和刺激感。",
+  "人们经常觉得我对他们的感受不够敏感。"
+];
+    const ITEMS = {
+      activist: [2,4,6,10,17,23,24,32,34,38,40,43,45,48,58,64,71,72,74,79],
+      reflector: [7,13,15,16,25,28,29,31,33,36,39,41,46,52,55,60,62,66,67,76],
+      theorist:  [1,3,8,12,14,18,20,22,26,30,42,47,51,57,61,63,68,75,77,78],
+      pragmatist:[5,9,11,19,21,27,35,37,44,49,50,53,54,56,59,65,69,70,73,80]
+    };
+    const STYLES = {
+      activist: {
+        name: '积极型', color: '#f97316',
+        short: '偏好新体验、即时行动、头脑风暴和挑战性任务。',
+        desc: '积极型学习者通常乐于投入新的体验，喜欢尝试、讨论、角色扮演和富有变化的任务。他们行动快、热情高，但有时会在反思、复盘和长期坚持方面投入不足。',
+        learn: '多参加案例演练、模拟活动、项目挑战和课堂讨论。',
+        beware: '注意不要只追求新鲜感，要补上复盘、记录和巩固。',
+        teach: '可安排导入活动、情境任务、小组挑战和即时反馈。'
+      },
+      reflector: {
+        name: '反思型', color: '#16a34a',
+        short: '偏好观察、收集信息、从多角度思考后再行动。',
+        desc: '反思型学习者倾向于先观察、倾听和收集资料，再谨慎形成判断。他们思考细致、重视证据，但有时会因为过度准备而延迟行动。',
+        learn: '适合做学习日志、案例分析、同伴观察和阶段性复盘。',
+        beware: '避免一直停留在准备阶段，可设置小步试错和行动截止点。',
+        teach: '可提供等待时间、资料包、观察任务和结构化反思问题。'
+      },
+      theorist: {
+        name: '理论型', color: '#2563eb',
+        short: '偏好逻辑、模型、概念框架和系统化解释。',
+        desc: '理论型学习者善于将信息整合为概念、原则和理论框架，重视逻辑一致性和因果解释。他们适合处理抽象问题，但有时会对开放、模糊和非结构化任务不够耐心。',
+        learn: '适合先建立知识框架，再用概念图、模型图和原理推导深化理解。',
+        beware: '避免只停留在概念层面，要主动连接真实情境和实践任务。',
+        teach: '可提供概念框架、原理解释、比较表和严谨的问题链。'
+      },
+      pragmatist: {
+        name: '实践型', color: '#7c3aed',
+        short: '偏好应用、解决问题、检验方法是否有效。',
+        desc: '实践型学习者关注“这个方法能不能用”，喜欢把理论转化为工具、步骤和方案。他们执行力较强，但有时会忽视理论基础、长期迁移和深层理解。',
+        learn: '适合项目实战、任务清单、案例迁移和真实问题解决。',
+        beware: '注意不要急于套用方法，要先理解条件、限制和背后原理。',
+        teach: '可安排真实任务、工具模板、项目产出和操作性反馈。'
+      }
+    };
+
+    const PAGE_SIZE = 10;
+    const TOTAL = QUESTIONS.length;
+    const TOTAL_PAGES = Math.ceil(TOTAL / PAGE_SIZE);
+    const STORAGE_KEY = 'hm_learning_style_optimized_v1';
+    let currentPage = 1;
+    let answers = Array(TOTAL).fill(null);
+
+    const $ = (id) => document.getElementById(id);
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (Array.isArray(data.answers) && data.answers.length === TOTAL) answers = data.answers;
+        ['studentName', 'studentClass', 'studentId'].forEach(id => { if (data[id]) $(id).value = data[id]; });
+        if (Number.isInteger(data.currentPage)) currentPage = Math.min(Math.max(1, data.currentPage), TOTAL_PAGES);
+      } catch(e) { console.warn(e); }
+    }
+    function saveState() {
+      const data = { answers, currentPage, studentName: $('studentName').value, studentClass: $('studentClass').value, studentId: $('studentId').value };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+    function toast(message) {
+      const el = $('toast'); el.textContent = message; el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 1800);
+    }
+
+    function renderAnswerMap() {
+      const html = QUESTIONS.map((_, i) => {
+        const page = Math.floor(i / PAGE_SIZE) + 1;
+        const classes = ['map-btn'];
+        if (answers[i] !== null) classes.push('answered');
+        if (page === currentPage) classes.push('current');
+        return `<button type="button" class="${classes.join(' ')}" data-index="${i}">${i+1}</button>`;
+      }).join('');
+      $('answerMap').innerHTML = html;
+      $('answerMap').querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.index);
+          currentPage = Math.floor(idx / PAGE_SIZE) + 1;
+          render();
+          setTimeout(() => document.querySelector(`[data-qindex="${idx}"]`)?.scrollIntoView({behavior:'smooth', block:'center'}), 60);
+        });
+      });
+    }
+
+    function renderQuestions() {
+      const start = (currentPage - 1) * PAGE_SIZE;
+      const end = Math.min(start + PAGE_SIZE, TOTAL);
+      const html = QUESTIONS.slice(start, end).map((q, offset) => {
+        const idx = start + offset;
+        const val = answers[idx];
+        return `<article class="question-card" data-qindex="${idx}">
+          <div class="q-top"><div class="q-num">${idx + 1}</div><div class="q-text">${q}</div></div>
+          <div class="options" role="radiogroup" aria-label="第 ${idx + 1} 题">
+            <label class="option"><input type="radio" name="q${idx}" value="1" ${val === 1 ? 'checked' : ''} /><span>赞同 √</span></label>
+            <label class="option"><input type="radio" name="q${idx}" value="0" ${val === 0 ? 'checked' : ''} /><span>反对 X</span></label>
+          </div>
+        </article>`;
+      }).join('');
+      $('questionsContainer').innerHTML = html;
+      $('questionsContainer').querySelectorAll('input[type="radio"]').forEach(input => {
+        input.addEventListener('change', (e) => {
+          const idx = Number(e.target.name.replace('q',''));
+          answers[idx] = Number(e.target.value);
+          saveState(); updateProgress(); renderAnswerMap();
+        });
+      });
+      $('pageTag').textContent = `第 ${currentPage} 页`;
+      $('prevBtn').disabled = currentPage === 1;
+      $('nextBtn').classList.toggle('hidden', currentPage === TOTAL_PAGES);
+      $('submitBtn').classList.toggle('hidden', currentPage !== TOTAL_PAGES);
+    }
+
+    function updateProgress() {
+      const answered = answers.filter(v => v !== null).length;
+      const percent = Math.round(answered / TOTAL * 100);
+      $('progressText').textContent = `${answered}/${TOTAL}`;
+      $('progressFill').style.width = `${percent}%`;
+      $('percentText').textContent = `${percent}%`;
+      $('pageText').textContent = `第 ${currentPage} / ${TOTAL_PAGES} 页`;
+    }
+
+    function render() {
+      renderQuestions(); renderAnswerMap(); updateProgress(); saveState();
+    }
+
+    function clearCurrentPage() {
+      const start = (currentPage - 1) * PAGE_SIZE;
+      for (let i = start; i < Math.min(start + PAGE_SIZE, TOTAL); i++) answers[i] = null;
+      render(); toast('已清空当前页');
+    }
+
+    function calculateScores() {
+      const scores = { activist: 0, reflector: 0, theorist: 0, pragmatist: 0 };
+      Object.entries(ITEMS).forEach(([style, nums]) => {
+        nums.forEach(n => { if (answers[n - 1] === 1) scores[style]++; });
+      });
+      return scores;
+    }
+
+    function validateAll() {
+      const missing = answers.map((v, i) => v === null ? i+1 : null).filter(Boolean);
+      if (missing.length) {
+        const first = missing[0];
+        currentPage = Math.floor((first - 1) / PAGE_SIZE) + 1;
+        render();
+        toast(`还有 ${missing.length} 题未作答，已跳转到第 ${first} 题所在页`);
+        return false;
+      }
+      return true;
+    }
+
+    function level(score) {
+      if (score >= 16) return '非常明显';
+      if (score >= 12) return '较明显';
+      if (score >= 8) return '中等';
+      if (score >= 4) return '较弱';
+      return '不明显';
+    }
+
+    function buildReportText(scores, dominant) {
+      const name = $('studentName').value.trim() || '未填写';
+      const cls = $('studentClass').value.trim() || '未填写';
+      const sid = $('studentId').value.trim() || '未填写';
+      const scoreText = Object.entries(scores).map(([k,v]) => `${STYLES[k].name}${v}/20（${level(v)}）`).join('；');
+      const domText = dominant.map(k => STYLES[k].name).join('、');
+      return `学习风格测评报告
+姓名：${name}
+班级：${cls}
+学号：${sid}
+主要学习偏好：${domText}
+各维度得分：${scoreText}
+说明：本结果仅表示当前作答下的学习偏好画像，不代表固定能力标签。`;
+    }
+
+    function renderBars(scores) {
+      $('bars').innerHTML = Object.entries(STYLES).map(([key, meta]) => {
+        const v = scores[key];
+        const pct = Math.round(v / 20 * 100);
+        return `<div class="bar-row">
+          <div class="bar-name">${meta.name}</div>
+          <div class="bar-track"><div class="bar-fill" style="background:${meta.color}; width:${pct}%"></div></div>
+          <div class="bar-val">${v}/20</div>
+        </div>`;
+      }).join('');
+    }
+
+    function drawRadar(scores) {
+      const canvas = $('radarCanvas');
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width, h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+      const cx = w / 2, cy = h / 2 + 8, radius = Math.min(w, h) * .34;
+      const keys = Object.keys(STYLES);
+      const labels = keys.map(k => STYLES[k].name);
+      ctx.lineWidth = 1;
+      ctx.font = '14px Microsoft YaHei, Arial';
+      for (let ring = 1; ring <= 5; ring++) {
+        const r = radius * ring / 5;
+        ctx.beginPath();
+        keys.forEach((_, i) => {
+          const a = -Math.PI / 2 + i * Math.PI * 2 / keys.length;
+          const x = cx + Math.cos(a) * r;
+          const y = cy + Math.sin(a) * r;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.closePath();
+        ctx.strokeStyle = 'rgba(23,32,51,.12)';
+        ctx.stroke();
+      }
+      keys.forEach((k, i) => {
+        const a = -Math.PI / 2 + i * Math.PI * 2 / keys.length;
+        const x = cx + Math.cos(a) * radius;
+        const y = cy + Math.sin(a) * radius;
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(x, y); ctx.strokeStyle = 'rgba(23,32,51,.10)'; ctx.stroke();
+        const lx = cx + Math.cos(a) * (radius + 42);
+        const ly = cy + Math.sin(a) * (radius + 34);
+        ctx.fillStyle = STYLES[k].color;
+        ctx.textAlign = lx < cx - 10 ? 'right' : lx > cx + 10 ? 'left' : 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = 'bold 15px Microsoft YaHei, Arial';
+        ctx.fillText(`${labels[i]} ${scores[k]}`, lx, ly);
+      });
+      ctx.beginPath();
+      keys.forEach((k, i) => {
+        const a = -Math.PI / 2 + i * Math.PI * 2 / keys.length;
+        const r = radius * scores[k] / 20;
+        const x = cx + Math.cos(a) * r;
+        const y = cy + Math.sin(a) * r;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(49,94,251,.18)';
+      ctx.strokeStyle = 'rgba(49,94,251,.75)';
+      ctx.lineWidth = 3;
+      ctx.fill(); ctx.stroke();
+      keys.forEach((k, i) => {
+        const a = -Math.PI / 2 + i * Math.PI * 2 / keys.length;
+        const r = radius * scores[k] / 20;
+        const x = cx + Math.cos(a) * r;
+        const y = cy + Math.sin(a) * r;
+        ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.fillStyle = STYLES[k].color; ctx.fill();
+      });
+    }
+
+    function renderResult() {
+      if (!validateAll()) return;
+      const scores = calculateScores();
+      const maxScore = Math.max(...Object.values(scores));
+      const dominant = Object.keys(scores).filter(k => scores[k] === maxScore);
+      $('dominantTitle').textContent = dominant.length > 1 ? `主要学习偏好：${dominant.map(k => STYLES[k].name).join('、')}` : `主要学习偏好：${STYLES[dominant[0]].name}`;
+      $('dominantDesc').textContent = dominant.length > 1
+        ? '你的学习偏好呈现复合型特征。建议不要把自己固定为单一类型，而是根据具体任务灵活选择学习策略。'
+        : STYLES[dominant[0]].desc;
+      $('dominantScore').textContent = maxScore;
+      renderBars(scores);
+      drawRadar(scores);
+      $('styleCards').innerHTML = Object.entries(STYLES).map(([k, meta]) => `
+        <div class="style-card">
+          <h3><span class="dot" style="background:${meta.color}"></span>${meta.name} · ${scores[k]}/20</h3>
+          <p><strong>${level(scores[k])}</strong>：${meta.short}</p>
+        </div>`).join('');
+      $('suggestions').innerHTML = dominant.map(k => {
+        const meta = STYLES[k];
+        return `<div class="suggestion"><strong>学习建议</strong><span>${meta.learn}</span></div>
+          <div class="suggestion"><strong>需要注意</strong><span>${meta.beware}</span></div>
+          <div class="suggestion"><strong>教师支持</strong><span>${meta.teach}</span></div>`;
+      }).join('');
+      $('resultSection').classList.add('show');
+      $('resultSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      window.currentReport = {
+        generatedAt: new Date().toISOString(),
+        student: { name: $('studentName').value.trim(), class: $('studentClass').value.trim(), id: $('studentId').value.trim() },
+        scores, dominant: dominant.map(k => STYLES[k].name), answers
+      };
+      saveState();
+    }
+
+    function copyReport() {
+      const scores = calculateScores();
+      const maxScore = Math.max(...Object.values(scores));
+      const dominant = Object.keys(scores).filter(k => scores[k] === maxScore);
+      const text = buildReportText(scores, dominant);
+      navigator.clipboard?.writeText(text).then(() => toast('报告摘要已复制'), () => {
+        const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast('报告摘要已复制');
+      });
+    }
+    function exportJson() {
+      if (!window.currentReport) renderResult();
+      const blob = new Blob([JSON.stringify(window.currentReport, null, 2)], {type: 'application/json;charset=utf-8'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const name = $('studentName').value.trim() || 'student';
+      a.href = url; a.download = `学习风格测评报告_${name}.json`; a.click(); URL.revokeObjectURL(url);
+    }
+    function resetAll() {
+      if (!confirm('确定要清空所有作答并重新测评吗？')) return;
+      answers = Array(TOTAL).fill(null); currentPage = 1;
+      ['studentName', 'studentClass', 'studentId'].forEach(id => $(id).value = '');
+      localStorage.removeItem(STORAGE_KEY);
+      $('resultSection').classList.remove('show');
+      render(); toast('已重置');
+    }
+
+    $('prevBtn').addEventListener('click', () => { if (currentPage > 1) { currentPage--; render(); window.scrollTo({top: $('quizCard').offsetTop - 14, behavior:'smooth'}); } });
+    $('nextBtn').addEventListener('click', () => { if (currentPage < TOTAL_PAGES) { currentPage++; render(); window.scrollTo({top: $('quizCard').offsetTop - 14, behavior:'smooth'}); } });
+    $('clearBtn').addEventListener('click', clearCurrentPage);
+    $('submitBtn').addEventListener('click', renderResult);
+    $('copyBtn').addEventListener('click', copyReport);
+    $('exportBtn').addEventListener('click', exportJson);
+    $('printBtn').addEventListener('click', () => window.print());
+    $('resetBtn').addEventListener('click', resetAll);
+    ['studentName', 'studentClass', 'studentId'].forEach(id => $(id).addEventListener('input', saveState));
+
+    loadState();
+    render();
+  </script>
+</body>
+</html>

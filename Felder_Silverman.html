@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Felder–Silverman 学习风格测试｜中文改编版</title>
+  <style>
+    :root {
+      --bg-1: #eef4ff;
+      --bg-2: #f8fbff;
+      --card: rgba(255, 255, 255, 0.92);
+      --text: #172033;
+      --muted: #68738a;
+      --line: #dce5f3;
+      --primary: #3563e9;
+      --primary-dark: #2149b8;
+      --accent: #14b8a6;
+      --orange: #f59e0b;
+      --purple: #8b5cf6;
+      --red: #ef4444;
+      --green: #10b981;
+      --shadow: 0 24px 70px rgba(29, 78, 216, 0.13);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(53, 99, 233, 0.18), transparent 34rem),
+        radial-gradient(circle at 80% 8%, rgba(20, 184, 166, 0.16), transparent 28rem),
+        linear-gradient(135deg, var(--bg-1), var(--bg-2));
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(53, 99, 233, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(53, 99, 233, 0.055) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.75), transparent 70%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .container {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 36px 0 56px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 24px;
+      align-items: stretch;
+      margin-bottom: 24px;
+    }
+
+    .hero-main, .hero-side, .panel, .question-card, .results-card {
+      background: var(--card);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,255,255,0.8);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius-xl);
+    }
+
+    .hero-main {
+      padding: 34px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-main::after {
+      content: "ILS";
+      position: absolute;
+      right: -22px;
+      bottom: -48px;
+      font-weight: 900;
+      font-size: 140px;
+      color: rgba(53, 99, 233, 0.06);
+      letter-spacing: -10px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(53, 99, 233, 0.08);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(30px, 4vw, 54px);
+      line-height: 1.05;
+      margin: 0 0 18px;
+      letter-spacing: -1.6px;
+    }
+
+    .lead {
+      font-size: 17px;
+      color: var(--muted);
+      line-height: 1.85;
+      margin: 0;
+      max-width: 760px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-side {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      justify-content: center;
+    }
+
+    .metric {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.72);
+      border: 1px solid var(--line);
+    }
+
+    .metric strong { font-size: 24px; color: var(--primary-dark); }
+    .metric span { color: var(--muted); font-weight: 650; }
+
+    .notice {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(20, 184, 166, 0.10);
+      border: 1px solid rgba(20, 184, 166, 0.22);
+      color: #0f766e;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .panel {
+      padding: 22px;
+    }
+
+    .panel h2, .panel h3, .results-card h2, .question-card h2 {
+      margin: 0 0 14px;
+      letter-spacing: -0.4px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin: 12px 0;
+    }
+
+    label, .field span {
+      font-size: 14px;
+      color: #35415b;
+      font-weight: 700;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 13px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: rgba(255,255,255,0.8);
+      outline: none;
+      font-size: 15px;
+      transition: border .2s, box-shadow .2s;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(53, 99, 233, 0.12);
+    }
+
+    .progress-wrap {
+      margin-top: 10px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .progress {
+      height: 12px;
+      background: #e9effb;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+
+    #progressBar {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width .25s ease;
+    }
+
+    .dimension-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .dim-chip {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 10px;
+      align-items: center;
+      padding: 10px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.66);
+      border-radius: 14px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .dim-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-weight: 900;
+      font-size: 12px;
+    }
+
+    .dot-ar { background: var(--primary); }
+    .dot-si { background: var(--orange); }
+    .dot-vv { background: var(--purple); }
+    .dot-sg { background: var(--green); }
+
+    .pager-dots {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .page-dot {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.75);
+      padding: 10px 0;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 800;
+      color: var(--muted);
+      transition: all .2s;
+    }
+
+    .page-dot.active {
+      color: white;
+      background: var(--primary);
+      border-color: var(--primary);
+      box-shadow: 0 10px 20px rgba(53, 99, 233, .18);
+    }
+
+    .page-dot.complete:not(.active) {
+      color: #047857;
+      border-color: rgba(16,185,129,.35);
+      background: rgba(16,185,129,.08);
+    }
+
+    .question-card {
+      padding: 28px;
+    }
+
+    .question-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .question-head p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .page-badge {
+      flex: 0 0 auto;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(53, 99, 233, 0.08);
+      color: var(--primary-dark);
+      font-weight: 900;
+      font-size: 13px;
+    }
+
+    .question-list {
+      display: grid;
+      gap: 18px;
+    }
+
+    .qitem {
+      padding: 18px;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.72);
+      transition: border .2s, box-shadow .2s, transform .2s;
+    }
+
+    .qitem.answered {
+      border-color: rgba(53, 99, 233, .38);
+      box-shadow: 0 8px 26px rgba(53, 99, 233, .08);
+    }
+
+    .qtop {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 14px;
+    }
+
+    .qnum {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      border-radius: 12px;
+      background: #edf3ff;
+      color: var(--primary-dark);
+      font-weight: 900;
+    }
+
+    .qtext {
+      font-weight: 800;
+      line-height: 1.6;
+      padding-top: 4px;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .opt {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: rgba(248,250,255,.8);
+      cursor: pointer;
+      transition: all .18s;
+      color: #26324a;
+      line-height: 1.55;
+      font-weight: 650;
+      min-height: 76px;
+    }
+
+    .opt:hover {
+      border-color: rgba(53,99,233,.45);
+      transform: translateY(-1px);
+    }
+
+    .opt input { margin-top: 4px; accent-color: var(--primary); }
+
+    .opt:has(input:checked) {
+      border-color: var(--primary);
+      background: rgba(53, 99, 233, 0.08);
+      box-shadow: 0 8px 24px rgba(53,99,233,.10);
+    }
+
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+
+    .action-left, .action-right {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      border-radius: 14px;
+      padding: 12px 17px;
+      font-family: inherit;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all .18s;
+      font-size: 14px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #5b7cfa);
+      color: white;
+      box-shadow: 0 12px 26px rgba(53,99,233,.22);
+    }
+
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 15px 30px rgba(53,99,233,.28); }
+    .btn-primary:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
+
+    .btn-secondary {
+      background: rgba(255,255,255,.72);
+      border: 1px solid var(--line);
+      color: #34415c;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, .09);
+      color: #b91c1c;
+      border: 1px solid rgba(239, 68, 68, .18);
+    }
+
+    .btn-secondary:hover, .btn-danger:hover { transform: translateY(-1px); }
+
+    #results { margin-top: 24px; display: none; }
+    .results-card { padding: 30px; }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin: 22px 0;
+      align-items: center;
+    }
+
+    .result-highlight {
+      padding: 22px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(53,99,233,.10), rgba(20,184,166,.08));
+      border: 1px solid rgba(53,99,233,.16);
+      line-height: 1.75;
+    }
+
+    .result-highlight strong {
+      color: var(--primary-dark);
+      font-size: 18px;
+    }
+
+    .radar-box {
+      display: grid;
+      place-items: center;
+      padding: 10px;
+      min-height: 360px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.65);
+    }
+
+    canvas { max-width: 100%; }
+
+    .scale-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 6px;
+      overflow: hidden;
+      border-radius: 16px;
+      font-size: 14px;
+    }
+
+    .scale-table th, .scale-table td {
+      padding: 13px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    .scale-table th {
+      background: #edf3ff;
+      color: #273857;
+    }
+
+    .scale-table tr:last-child td { border-bottom: none; }
+
+    .score-pill {
+      display: inline-flex;
+      min-width: 64px;
+      justify-content: center;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(53,99,233,.08);
+      color: var(--primary-dark);
+      font-weight: 900;
+    }
+
+    .bar-track {
+      position: relative;
+      height: 18px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #e0ecff 0%, #f4f7fb 50%, #e7f7f4 100%);
+      border: 1px solid var(--line);
+      overflow: hidden;
+      min-width: 170px;
+    }
+
+    .bar-mid {
+      position: absolute;
+      left: 50%; top: 0; bottom: 0;
+      width: 2px;
+      background: rgba(20,33,61,.2);
+    }
+
+    .bar-fill {
+      position: absolute;
+      top: 2px; bottom: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      min-width: 4px;
+    }
+
+    .advice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .advice {
+      padding: 18px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.72);
+      border: 1px solid var(--line);
+      line-height: 1.7;
+    }
+
+    .advice h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+    }
+
+    .advice ul {
+      margin: 8px 0 0 18px;
+      padding: 0;
+      color: var(--muted);
+    }
+
+    .advice li { margin: 6px 0; }
+
+    .footer-note {
+      margin-top: 22px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: rgba(245, 158, 11, .10);
+      color: #92400e;
+      line-height: 1.7;
+      border: 1px solid rgba(245,158,11,.22);
+      font-size: 14px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      background: #172033;
+      color: white;
+      padding: 12px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all .25s;
+      z-index: 99;
+      box-shadow: 0 16px 40px rgba(0,0,0,.18);
+      font-weight: 800;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 960px) {
+      .hero, .grid, .summary-grid { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .options, .advice-grid { grid-template-columns: 1fr; }
+      .hero-main, .hero-side, .panel, .question-card, .results-card { border-radius: 22px; }
+    }
+
+    @media print {
+      body { background: white; }
+      body::before, .hero, .sidebar, .question-card, .actions.no-print, .toast { display: none !important; }
+      .container { width: 100%; padding: 0; }
+      .grid { display: block; }
+      #results { display: block !important; margin: 0; }
+      .results-card { box-shadow: none; border: none; padding: 0; }
+      button { display: none; }
+      .advice-grid, .summary-grid { grid-template-columns: 1fr 1fr; }
+      .footer-note { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <div class="hero-main">
+        <div class="eyebrow">Felder–Silverman / ILS 中文改编版</div>
+        <span class="pill"><a style="--accent:var(--primary)" class="btn" href="index.html">返回首页</a></span>
+        <h1>学习风格偏好测试</h1>
+        <p class="lead">本工具参考 Felder–Silverman 学习风格模型与 Index of Learning Styles 的 44 题结构，围绕“活跃—反思、感知—直觉、视觉—言语、序列—整体”四个连续维度生成学习偏好画像。结果用于学生自我反思和教师教学设计参考，不作为能力判断或固定标签。</p>
+      </div>
+      <aside class="hero-side">
+        <div class="metric"><span>题目数量</span><strong>44</strong></div>
+        <div class="metric"><span>测试维度</span><strong>4</strong></div>
+        <div class="metric"><span>作答方式</span><strong>A/B</strong></div>
+        <div class="notice">所有计算均在浏览器本地完成。除非主动导出或打印，系统不会上传你的姓名、班级、学号和作答数据。</div>
+      </aside>
+    </section>
+
+    <main class="grid">
+      <aside class="sidebar">
+        <section class="panel">
+          <h2>学生信息</h2>
+          <div class="field"><span>姓名</span><input id="studentName" type="text" placeholder="请输入姓名" /></div>
+          <div class="field"><span>班级</span><input id="studentClass" type="text" placeholder="例如：2026级人工智能教育1班" /></div>
+          <div class="field"><span>学号</span><input id="studentId" type="text" placeholder="可选" /></div>
+        </section>
+
+        <section class="panel">
+          <h3>作答进度</h3>
+          <div class="progress-wrap">
+            <div class="progress-meta"><span id="progressText">已完成 0 / 44</span><span id="progressPercent">0%</span></div>
+            <div class="progress"><div id="progressBar"></div></div>
+          </div>
+          <div class="pager-dots" id="pagerDots"></div>
+        </section>
+
+        <section class="panel">
+          <h3>四个维度</h3>
+          <div class="dimension-list">
+            <div class="dim-chip"><div class="dim-dot dot-ar">AR</div><div><strong>活跃 ↔ 反思</strong><br>偏向通过参与互动或独立思考处理信息。</div></div>
+            <div class="dim-chip"><div class="dim-dot dot-si">SI</div><div><strong>感知 ↔ 直觉</strong><br>偏向具体事实案例或抽象概念关系。</div></div>
+            <div class="dim-chip"><div class="dim-dot dot-vv">VV</div><div><strong>视觉 ↔ 言语</strong><br>偏向图像结构或文本/口头语言表征。</div></div>
+            <div class="dim-chip"><div class="dim-dot dot-sg">SG</div><div><strong>序列 ↔ 整体</strong><br>偏向线性步骤或整体框架式理解。</div></div>
+          </div>
+        </section>
+      </aside>
+
+      <section>
+        <form id="testForm" class="question-card">
+          <div class="question-head">
+            <div>
+              <h2 id="pageTitle">第 1 页</h2>
+              <p>请根据你在多数课程中的常见学习状态作答。若两个选项都符合，请选择更经常出现的一项。</p>
+            </div>
+            <div class="page-badge" id="pageBadge">1 / 4</div>
+          </div>
+          <div id="questionList" class="question-list"></div>
+          <div class="actions no-print">
+            <div class="action-left">
+              <button type="button" class="btn-secondary" id="prevBtn">上一页</button>
+              <button type="button" class="btn-secondary" id="nextBtn">下一页</button>
+            </div>
+            <div class="action-right">
+              <button type="button" class="btn-danger" id="clearPageBtn">清空本页</button>
+              <button type="button" class="btn-primary" id="submitBtn">生成学习风格报告</button>
+            </div>
+          </div>
+        </form>
+
+        <section id="results" class="results-card">
+          <h2>学习风格偏好报告</h2>
+          <div id="resultBody"></div>
+          <div class="actions no-print">
+            <div class="action-left">
+              <button type="button" class="btn-secondary" id="copyBtn">复制报告摘要</button>
+              <button type="button" class="btn-secondary" id="exportBtn">导出 JSON</button>
+              <button type="button" class="btn-secondary" id="printBtn">打印 / 保存 PDF</button>
+            </div>
+            <div class="action-right">
+              <button type="button" class="btn-danger" id="resetBtn">重新测评</button>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast">已完成</div>
+
+  <script>
+    const STORE_KEY = "fslsm_ils_chinese_adapted_v1";
+    const PAGE_SIZE = 11;
+
+    const dimensions = {
+      AR: { label: "活跃—反思", left: "活跃型", right: "反思型", color: "#3563e9" },
+      SI: { label: "感知—直觉", left: "感知型", right: "直觉型", color: "#f59e0b" },
+      VV: { label: "视觉—言语", left: "视觉型", right: "言语型", color: "#8b5cf6" },
+      SG: { label: "序列—整体", left: "序列型", right: "整体型", color: "#10b981" }
+    };
+
+    const questions = [
+      {id:1, dim:"AR", text:"遇到一个新知识点时，我通常更愿意：", a:"先做一个小练习或实际尝试。", b:"先安静思考它的含义和逻辑。"},
+      {id:2, dim:"SI", text:"在课程学习中，我更喜欢：", a:"事实、案例、数据和真实情境。", b:"概念、原理、模型和可能性。"},
+      {id:3, dim:"VV", text:"新信息最容易被我记住，当它主要呈现为：", a:"图表、示意图、流程图或空间结构。", b:"文字说明、口头解释或关键词句。"},
+      {id:4, dim:"SG", text:"理解一个复杂主题时，我更常：", a:"先掌握各个步骤，再逐步合成整体。", b:"先抓住整体框架，再回头补充细节。"},
+      {id:5, dim:"AR", text:"课堂上遇到难题时，我更倾向于：", a:"和同学讨论，边说边想。", b:"先自己想清楚，再表达观点。"},
+      {id:6, dim:"SI", text:"我更容易接受的学习材料是：", a:"有明确事实、规则和操作方法的材料。", b:"能引发想象、推理和创新解释的材料。"},
+      {id:7, dim:"VV", text:"教师讲解新内容时，我最希望配有：", a:"结构图、时间线、思维导图或图像例子。", b:"清晰的语言说明、定义和文字总结。"},
+      {id:8, dim:"SG", text:"完成学习任务时，我更喜欢：", a:"按照清楚步骤一步步推进。", b:"先知道最终目标和全局关系，再自主安排路径。"},
+      {id:9, dim:"AR", text:"小组学习中，我通常会：", a:"主动提出想法或尝试解决方案。", b:"先听别人意见，之后再判断和补充。"},
+      {id:10, dim:"SI", text:"考试复习时，我最重视：", a:"例题、知识点清单、常见题型和具体方法。", b:"核心概念、知识之间的联系和迁移应用。"},
+      {id:11, dim:"VV", text:"阅读含有图表的材料时，我往往会：", a:"先看图表和结构，再读文字。", b:"先读文字说明，再必要时查看图表。"},
+      {id:12, dim:"SG", text:"学习一门新课程时，我希望教师首先：", a:"从基础概念和具体步骤开始讲。", b:"先说明这门课的整体地图和价值。"},
+      {id:13, dim:"AR", text:"我觉得自己学得最好时，通常是在：", a:"做项目、练习、演示或参与活动时。", b:"整理笔记、反思错误或独立推敲时。"},
+      {id:14, dim:"SI", text:"面对抽象理论时，我通常希望：", a:"马上看到它对应的实例或应用场景。", b:"先理解理论本身的逻辑和解释力。"},
+      {id:15, dim:"VV", text:"我整理笔记时，更习惯使用：", a:"框图、箭头、颜色标记和空间布局。", b:"标题、段落、列表和文字解释。"},
+      {id:16, dim:"SG", text:"解决复杂问题时，我更常：", a:"把问题拆成小步骤逐项处理。", b:"先寻找突破口或总体模式，再决定步骤。"},
+      {id:17, dim:"AR", text:"在学习新技能时，我更希望：", a:"尽快上手操作，在过程中修正。", b:"先观察示范并理解原理，再开始操作。"},
+      {id:18, dim:"SI", text:"我更喜欢教师评价我的：", a:"准确性、细节掌握和规范完成情况。", b:"创造性、概念理解和举一反三能力。"},
+      {id:19, dim:"VV", text:"遇到难懂内容时，我最想要：", a:"一张图或一个可视化例子。", b:"一段更清楚的文字或口头解释。"},
+      {id:20, dim:"SG", text:"我对新知识产生理解感，往往来自：", a:"每一步都能接上前一步。", b:"突然看懂它在整体中的位置。"},
+      {id:21, dim:"AR", text:"课堂讨论时，我更可能：", a:"边参与边形成观点。", b:"先把观点想完整再发言。"},
+      {id:22, dim:"SI", text:"我更欣赏的学习内容是：", a:"清楚、有用、可验证。", b:"新颖、有启发、能拓展视野。"},
+      {id:23, dim:"VV", text:"记忆一个流程或系统时，我更依靠：", a:"脑中的图像、位置或结构关系。", b:"关键词、说明句或口头复述。"},
+      {id:24, dim:"SG", text:"学习时如果一开始不知道整体目的，我会：", a:"仍可按步骤学习，慢慢理解。", b:"比较困惑，需要先知道为什么学。"},
+      {id:25, dim:"AR", text:"完成作业时，我更偏好：", a:"先写出初稿或方案，再逐步修改。", b:"先构思清楚，再开始正式作答。"},
+      {id:26, dim:"SI", text:"面对不确定问题时，我更倾向于：", a:"寻找已有经验、证据和可执行办法。", b:"提出假设、联想和新的解释路径。"},
+      {id:27, dim:"VV", text:"别人向我解释路线或流程时，我更希望他们：", a:"画出来或展示结构。", b:"用语言一步步说明。"},
+      {id:28, dim:"SG", text:"我学习新方法时，更喜欢：", a:"从规则、公式或步骤示例开始。", b:"从它解决什么问题和整体思想开始。"},
+      {id:29, dim:"AR", text:"复习时，我通常更有效的方式是：", a:"做题、讲给别人听或模拟应用。", b:"默想、总结和检查自己的理解。"},
+      {id:30, dim:"SI", text:"课程项目中，我更喜欢：", a:"目标明确、标准清楚、能落地完成的任务。", b:"开放探索、有多种解释和创新空间的任务。"},
+      {id:31, dim:"VV", text:"我更容易从哪类材料中获得理解：", a:"图像、视频、演示动画和可视化资料。", b:"文字教材、讲授音频和详细说明。"},
+      {id:32, dim:"SG", text:"当知识点很多时，我更需要：", a:"清单、顺序和阶段性检查。", b:"概念地图、主题框架和知识网络。"},
+      {id:33, dim:"AR", text:"面对新的学习工具或软件，我通常会：", a:"先点开试试，边用边学。", b:"先看说明或教程，再开始使用。"},
+      {id:34, dim:"SI", text:"我更愿意学习的案例是：", a:"来自现实问题并有明确结果。", b:"能说明深层机制或未来趋势。"},
+      {id:35, dim:"VV", text:"教师总结一节课时，我更喜欢看到：", a:"一张结构图或知识框架。", b:"一段精炼的文字总结。"},
+      {id:36, dim:"SG", text:"如果课程内容跳跃较大，我会：", a:"希望教师补上中间步骤。", b:"尝试自己寻找整体联系。"},
+      {id:37, dim:"AR", text:"学习中的即时反馈对我来说：", a:"非常重要，我需要边做边知道效果。", b:"重要，但我也需要时间消化反馈。"},
+      {id:38, dim:"SI", text:"我更容易被哪类问题吸引：", a:"如何做、如何改进、如何应用。", b:"为什么如此、还有什么可能、背后机制是什么。"},
+      {id:39, dim:"VV", text:"准备汇报时，我更愿意依靠：", a:"图示、版式、颜色和空间组织。", b:"讲稿、逻辑段落和语言表达。"},
+      {id:40, dim:"SG", text:"我形成长期记忆，通常依靠：", a:"稳定的步骤练习和逐层累积。", b:"把零散知识放进一个大框架。"},
+      {id:41, dim:"AR", text:"在课堂活动中，我通常更喜欢：", a:"角色扮演、实验、互动任务或实践项目。", b:"案例分析、独立阅读、反思写作或观察记录。"},
+      {id:42, dim:"SI", text:"我认为好的学习任务应当：", a:"要求明确、材料具体、评价标准清晰。", b:"具有挑战、开放性和解释空间。"},
+      {id:43, dim:"VV", text:"当我回忆昨天学过的知识时，脑中更常出现：", a:"画面、图形、页面位置或结构关系。", b:"词语、句子、概念名称或讲解声音。"},
+      {id:44, dim:"SG", text:"当我暂时不懂一个知识点时，我更可能：", a:"回到前一步，找出断点。", b:"继续向后看，期待整体明朗后再理解。"}
+    ];
+
+    const interpretation = {
+      AR: {
+        leftAdvice: ["通过课堂讨论、随堂练习、项目任务和同伴讲解来巩固理解。", "学习新知识后尽快做一个小任务，避免只听不练。", "注意给自己留出反思时间，把实践经验整理成概念和方法。"],
+        rightAdvice: ["给自己安排独立思考、错题复盘和学习日志。", "在发言或实践前先列出观点框架，有助于提高表达质量。", "注意不要长期停留在思考阶段，可以用小规模行动验证想法。"]
+      },
+      SI: {
+        leftAdvice: ["多使用案例、样例、步骤清单和真实任务来理解抽象内容。", "复习时重视术语定义、典型题型、关键事实和操作流程。", "适当训练跨情境迁移，避免只会处理熟悉题型。"],
+        rightAdvice: ["多关注概念关系、原理解释、模型迁移和开放问题。", "学习时可以主动问：这个知识还可以解释什么新问题？", "注意回到具体事实和操作步骤，避免理解过于抽象。"]
+      },
+      VV: {
+        leftAdvice: ["把知识整理成图表、流程图、知识地图和视觉化笔记。", "观看演示、视频、图解材料会帮助你更快建立结构。", "注意用文字复述关键概念，避免只看图而忽略准确表述。"],
+        rightAdvice: ["通过阅读、听讲、复述、摘要和关键词表来巩固理解。", "学习后尝试写一段自己的解释，以检验语言化理解。", "适当补充图示和结构图，帮助处理复杂系统关系。"]
+      },
+      SG: {
+        leftAdvice: ["把任务拆成小步骤，使用清单、流程表和阶段性目标。", "从基础概念逐步推进，确保每一步都能解释清楚。", "注意定期回看整体框架，避免只见树木不见森林。"],
+        rightAdvice: ["先建立课程地图、主题框架和大问题，再学习细节。", "遇到零散知识时，尝试寻找它们之间的整体模式。", "注意补齐中间步骤，避免因为跳跃过快导致细节不牢。"]
+      }
+    };
+
+    let currentPage = 1;
+    let answers = {};
+    let lastReport = null;
+
+    function $(id) { return document.getElementById(id); }
+
+    function showToast(text) {
+      const toast = $("toast");
+      toast.textContent = text;
+      toast.classList.add("show");
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => toast.classList.remove("show"), 1700);
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        answers = data.answers || {};
+        currentPage = data.currentPage || 1;
+        $("studentName").value = data.studentName || "";
+        $("studentClass").value = data.studentClass || "";
+        $("studentId").value = data.studentId || "";
+      } catch (e) { console.warn(e); }
+    }
+
+    function saveState() {
+      const data = {
+        answers,
+        currentPage,
+        studentName: $("studentName").value.trim(),
+        studentClass: $("studentClass").value.trim(),
+        studentId: $("studentId").value.trim(),
+        updatedAt: new Date().toISOString()
+      };
+      localStorage.setItem(STORE_KEY, JSON.stringify(data));
+    }
+
+    function renderPagerDots() {
+      const totalPages = Math.ceil(questions.length / PAGE_SIZE);
+      const box = $("pagerDots");
+      box.innerHTML = "";
+      for (let p = 1; p <= totalPages; p++) {
+        const start = (p - 1) * PAGE_SIZE;
+        const pageQs = questions.slice(start, start + PAGE_SIZE);
+        const complete = pageQs.every(q => answers[q.id]);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `page-dot ${p === currentPage ? "active" : ""} ${complete ? "complete" : ""}`;
+        btn.textContent = p;
+        btn.title = `跳转到第 ${p} 页`;
+        btn.addEventListener("click", () => {
+          currentPage = p;
+          renderQuestions();
+          saveState();
+          window.scrollTo({ top: document.querySelector(".question-card").offsetTop - 16, behavior: "smooth" });
+        });
+        box.appendChild(btn);
+      }
+    }
+
+    function updateProgress() {
+      const done = Object.keys(answers).filter(k => answers[k]).length;
+      const percent = Math.round(done / questions.length * 100);
+      $("progressText").textContent = `已完成 ${done} / ${questions.length}`;
+      $("progressPercent").textContent = `${percent}%`;
+      $("progressBar").style.width = `${percent}%`;
+      $("submitBtn").disabled = done < questions.length;
+      renderPagerDots();
+    }
+
+    function renderQuestions() {
+      const totalPages = Math.ceil(questions.length / PAGE_SIZE);
+      const start = (currentPage - 1) * PAGE_SIZE;
+      const pageQs = questions.slice(start, start + PAGE_SIZE);
+      $("pageTitle").textContent = `第 ${currentPage} 页`;
+      $("pageBadge").textContent = `${currentPage} / ${totalPages}`;
+      $("prevBtn").disabled = currentPage === 1;
+      $("nextBtn").disabled = currentPage === totalPages;
+
+      const list = $("questionList");
+      list.innerHTML = "";
+      pageQs.forEach(q => {
+        const item = document.createElement("article");
+        item.className = `qitem ${answers[q.id] ? "answered" : ""}`;
+        item.innerHTML = `
+          <div class="qtop">
+            <div class="qnum">${q.id}</div>
+            <div class="qtext">${q.text}</div>
+          </div>
+          <div class="options">
+            <label class="opt">
+              <input type="radio" name="q${q.id}" value="A" ${answers[q.id] === "A" ? "checked" : ""} />
+              <span><strong>A.</strong> ${q.a}</span>
+            </label>
+            <label class="opt">
+              <input type="radio" name="q${q.id}" value="B" ${answers[q.id] === "B" ? "checked" : ""} />
+              <span><strong>B.</strong> ${q.b}</span>
+            </label>
+          </div>`;
+        item.querySelectorAll("input").forEach(input => {
+          input.addEventListener("change", e => {
+            answers[q.id] = e.target.value;
+            item.classList.add("answered");
+            saveState();
+            updateProgress();
+          });
+        });
+        list.appendChild(item);
+      });
+      updateProgress();
+    }
+
+    function calculateScores() {
+      const raw = {
+        AR: { A: 0, B: 0 },
+        SI: { A: 0, B: 0 },
+        VV: { A: 0, B: 0 },
+        SG: { A: 0, B: 0 }
+      };
+      questions.forEach(q => {
+        const ans = answers[q.id];
+        if (ans) raw[q.dim][ans] += 1;
+      });
+
+      const results = Object.entries(raw).map(([dim, count]) => {
+        const meta = dimensions[dim];
+        const diff = Math.abs(count.A - count.B);
+        const side = count.A > count.B ? "left" : "right";
+        const pole = side === "left" ? meta.left : meta.right;
+        const opposite = side === "left" ? meta.right : meta.left;
+        const level = diff <= 3 ? "轻微 / 较均衡" : diff <= 7 ? "中等偏好" : "明显偏好";
+        const value = side === "left" ? -diff : diff;
+        return { dim, label: meta.label, left: meta.left, right: meta.right, A: count.A, B: count.B, score: diff, side, pole, opposite, level, value };
+      });
+      return results;
+    }
+
+    function resultText(result) {
+      return `${result.label}：${result.pole} ${result.score} 分（${result.level}）`;
+    }
+
+    function drawRadar(results) {
+      const canvas = $("radarCanvas");
+      const ctx = canvas.getContext("2d");
+      const size = Math.min(360, canvas.parentElement.clientWidth - 20);
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = size * dpr;
+      canvas.height = size * dpr;
+      canvas.style.width = `${size}px`;
+      canvas.style.height = `${size}px`;
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, size, size);
+
+      const cx = size / 2;
+      const cy = size / 2;
+      const radius = size * 0.32;
+      const angles = [-Math.PI / 2, 0, Math.PI / 2, Math.PI];
+      const labels = results.map(r => `${r.pole}\n${r.score}`);
+
+      ctx.font = "12px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      for (let step = 1; step <= 4; step++) {
+        const r = radius * step / 4;
+        ctx.beginPath();
+        angles.forEach((ang, i) => {
+          const x = cx + Math.cos(ang) * r;
+          const y = cy + Math.sin(ang) * r;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.closePath();
+        ctx.strokeStyle = "rgba(53, 99, 233, 0.16)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+
+      angles.forEach(ang => {
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(cx + Math.cos(ang) * radius, cy + Math.sin(ang) * radius);
+        ctx.strokeStyle = "rgba(23, 32, 51, 0.16)";
+        ctx.stroke();
+      });
+
+      const points = results.map((r, i) => {
+        const rr = radius * (r.score / 11);
+        return { x: cx + Math.cos(angles[i]) * rr, y: cy + Math.sin(angles[i]) * rr };
+      });
+
+      ctx.beginPath();
+      points.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+      ctx.closePath();
+      ctx.fillStyle = "rgba(53, 99, 233, 0.20)";
+      ctx.strokeStyle = "rgba(53, 99, 233, 0.95)";
+      ctx.lineWidth = 2;
+      ctx.fill();
+      ctx.stroke();
+
+      points.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+        ctx.fillStyle = "#3563e9";
+        ctx.fill();
+      });
+
+      labels.forEach((label, i) => {
+        const x = cx + Math.cos(angles[i]) * (radius + 42);
+        const y = cy + Math.sin(angles[i]) * (radius + 42);
+        const lines = label.split("\n");
+        ctx.fillStyle = "#172033";
+        ctx.font = "bold 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+        ctx.fillText(lines[0], x, y - 8);
+        ctx.fillStyle = "#68738a";
+        ctx.font = "12px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+        ctx.fillText(`${lines[1]}分`, x, y + 10);
+      });
+    }
+
+    function makeBar(result) {
+      const pct = (result.score / 11) * 50;
+      const style = result.side === "left"
+        ? `left:${50 - pct}%; width:${pct}%; background:linear-gradient(90deg, ${dimensions[result.dim].color}, #5b7cfa);`
+        : `left:50%; width:${pct}%; background:linear-gradient(90deg, #14b8a6, ${dimensions[result.dim].color});`;
+      return `<div class="bar-track"><div class="bar-mid"></div><div class="bar-fill" style="${style}"></div></div>`;
+    }
+
+    function renderResults() {
+      if (Object.keys(answers).filter(k => answers[k]).length < questions.length) {
+        showToast("请先完成全部 44 道题");
+        const firstUnanswered = questions.find(q => !answers[q.id]);
+        currentPage = Math.ceil(firstUnanswered.id / PAGE_SIZE);
+        renderQuestions();
+        return;
+      }
+      const results = calculateScores();
+      const student = {
+        name: $("studentName").value.trim() || "未填写",
+        className: $("studentClass").value.trim() || "未填写",
+        id: $("studentId").value.trim() || "未填写",
+        time: new Date().toLocaleString("zh-CN")
+      };
+      lastReport = { student, results, answers, generatedAt: new Date().toISOString(), note: "Felder–Silverman / ILS 中文改编版，仅用于学习偏好反思。" };
+
+      const profileSentence = results.map(resultText).join("；");
+      const strongest = [...results].sort((a, b) => b.score - a.score)[0];
+      const balanced = results.filter(r => r.score <= 3).map(r => r.label);
+
+      const rows = results.map(r => `
+        <tr>
+          <td><strong>${r.label}</strong><br><span style="color:#68738a">${r.left} ↔ ${r.right}</span></td>
+          <td>${r.A} / ${r.B}</td>
+          <td><span class="score-pill">${r.pole} ${r.score}</span></td>
+          <td>${r.level}</td>
+          <td>${makeBar(r)}</td>
+        </tr>`).join("");
+
+      const adviceCards = results.map(r => {
+        const adv = r.side === "left" ? interpretation[r.dim].leftAdvice : interpretation[r.dim].rightAdvice;
+        return `<div class="advice">
+          <h3>${r.pole}学习建议</h3>
+          <ul>${adv.map(x => `<li>${x}</li>`).join("")}</ul>
+        </div>`;
+      }).join("");
+
+      $("resultBody").innerHTML = `
+        <div class="summary-grid">
+          <div class="result-highlight">
+            <p><strong>${student.name}</strong> 的学习偏好画像已生成。</p>
+            <p>班级：${student.className}　学号：${student.id}</p>
+            <p>测试时间：${student.time}</p>
+            <p>综合结果：${profileSentence}。</p>
+            <p>当前最突出的偏好维度是 <strong>${strongest.label}</strong>，表现为 <strong>${strongest.pole}</strong>。</p>
+            ${balanced.length ? `<p>相对均衡的维度：${balanced.join("、")}。</p>` : ""}
+          </div>
+          <div class="radar-box"><canvas id="radarCanvas" width="360" height="360" aria-label="学习风格雷达图"></canvas></div>
+        </div>
+        <table class="scale-table">
+          <thead><tr><th>维度</th><th>A/B</th><th>偏好方向</th><th>强度</th><th>连续谱位置</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+        <div class="advice-grid">${adviceCards}</div>
+        <div class="footer-note">
+          <strong>解释说明：</strong>本工具是基于 Felder–Silverman 学习风格模型的非官方中文改编版。分数表示相对偏好强度，通常 1–3 分可理解为较均衡或轻微偏好，5–7 分为中等偏好，9–11 分为明显偏好。学习风格不等同于学习能力，也不意味着学生只能用某一种方式学习。教师在使用结果时，更适合将其作为“教学活动多样化”和“学生学习反思”的依据。
+        </div>`;
+
+      $("results").style.display = "block";
+      requestAnimationFrame(() => {
+        drawRadar(results);
+        $("results").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      saveState();
+    }
+
+    function reportSummary() {
+      if (!lastReport) renderResults();
+      if (!lastReport) return "";
+      const lines = [];
+      lines.push(`Felder–Silverman 学习风格偏好报告`);
+      lines.push(`姓名：${lastReport.student.name}`);
+      lines.push(`班级：${lastReport.student.className}`);
+      lines.push(`学号：${lastReport.student.id}`);
+      lines.push(`时间：${lastReport.student.time}`);
+      lines.push(`结果：${lastReport.results.map(resultText).join("；")}。`);
+      lines.push(`说明：本结果用于学习偏好反思，不作为能力标签。`);
+      return lines.join("\n");
+    }
+
+    function exportJson() {
+      if (!lastReport) renderResults();
+      if (!lastReport) return;
+      const blob = new Blob([JSON.stringify(lastReport, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const name = (lastReport.student.name || "student").replace(/[\\/:*?"<>|\s]+/g, "_");
+      a.href = url;
+      a.download = `FSLSM学习风格报告_${name}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("JSON 已导出");
+    }
+
+    function clearCurrentPage() {
+      const start = (currentPage - 1) * PAGE_SIZE;
+      questions.slice(start, start + PAGE_SIZE).forEach(q => delete answers[q.id]);
+      saveState();
+      renderQuestions();
+      showToast("已清空本页作答");
+    }
+
+    function resetAll() {
+      if (!confirm("确定要清空所有作答并重新测评吗？")) return;
+      answers = {};
+      lastReport = null;
+      currentPage = 1;
+      localStorage.removeItem(STORE_KEY);
+      $("studentName").value = "";
+      $("studentClass").value = "";
+      $("studentId").value = "";
+      $("results").style.display = "none";
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast("已重置");
+    }
+
+    function bindEvents() {
+      ["studentName", "studentClass", "studentId"].forEach(id => $(id).addEventListener("input", saveState));
+      $("prevBtn").addEventListener("click", () => { if (currentPage > 1) { currentPage--; renderQuestions(); saveState(); } });
+      $("nextBtn").addEventListener("click", () => { if (currentPage < Math.ceil(questions.length / PAGE_SIZE)) { currentPage++; renderQuestions(); saveState(); window.scrollTo({ top: document.querySelector(".question-card").offsetTop - 16, behavior: "smooth" }); } });
+      $("clearPageBtn").addEventListener("click", clearCurrentPage);
+      $("submitBtn").addEventListener("click", renderResults);
+      $("copyBtn").addEventListener("click", async () => {
+        const text = reportSummary();
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast("报告摘要已复制");
+        } catch (e) {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast("报告摘要已复制");
+        }
+      });
+      $("exportBtn").addEventListener("click", exportJson);
+      $("printBtn").addEventListener("click", () => window.print());
+      $("resetBtn").addEventListener("click", resetAll);
+      window.addEventListener("resize", () => { if (lastReport) drawRadar(lastReport.results); });
+    }
+
+    loadState();
+    bindEvents();
+    renderQuestions();
+  </script>
+</body>
+</html>
